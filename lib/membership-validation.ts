@@ -47,7 +47,7 @@ export function parseMembership(body: unknown): MembershipRegistrationData {
   return {
     email: email(b.email, "Email", true)!,
     primaryMemberName: text(b.primaryMemberName, "Primary member name", 255, true)!,
-    contactNumber: text(b.contactNumber, "Contact number", 50, true)!,
+    contactNumber: text(b.contactNumber, "Contact number", 20, true)!,
     homeAddress: text(b.homeAddress, "Home address", 500, true)!,
     dateOfBirth: date(b.dateOfBirth, "Date of birth"),
     dateOfBaptism: date(b.dateOfBaptism, "Date of baptism"),
@@ -55,7 +55,7 @@ export function parseMembership(body: unknown): MembershipRegistrationData {
     dateOfMarriage: date(b.dateOfMarriage, "Date of marriage"),
     spouseName: text(b.spouseName, "Spouse name", 255),
     spouseEmail: email(b.spouseEmail, "Spouse email"),
-    spouseContactNumber: text(b.spouseContactNumber, "Spouse contact number", 50),
+    spouseContactNumber: text(b.spouseContactNumber, "Spouse contact number", 20),
     spouseDateOfBirth: date(b.spouseDateOfBirth, "Spouse date of birth"),
     spouseDateOfBaptism: date(b.spouseDateOfBaptism, "Spouse date of baptism"),
     spouseDateOfConfirmation: date(b.spouseDateOfConfirmation, "Spouse date of confirmation"),
