@@ -3,15 +3,24 @@ import { Facebook, Instagram } from "lucide-react"
 export function Footer() {
   return (
     <footer className="bg-[#2c1810] text-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="container mx-auto px-4 py-12 md:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-[2fr_1fr_1fr]">
           {/* Church Info */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <img src="/images/malankara-logo.png" alt="Malankara Logo" className="h-12 w-12 rounded-full" />
-              <div>
-                <h3 className="text-lg font-semibold">St. Thomas Malankara</h3>
-                <p className="text-sm text-gray-300">Catholic Church</p>
+            <div className="flex items-center gap-4">
+              <img
+                src="/images/church-logo.webp"
+                alt="St. Thomas Malankara Catholic Parish, London"
+                width={400}
+                height={400}
+                className="h-24 w-24 shrink-0"
+              />
+              <div className="flex items-center gap-3">
+                <img src="/images/malankara-logo.png" alt="Malankara Logo" className="h-12 w-12 rounded-full" />
+                <div>
+                  <h3 className="text-lg font-semibold">St. Thomas Malankara</h3>
+                  <p className="text-sm text-gray-300">Catholic Church</p>
+                </div>
               </div>
             </div>
             <p className="text-gray-300 text-sm">A community of faith, hope, and love serving the Lord together.</p>
@@ -87,13 +96,20 @@ export function Footer() {
           </p>
           <div className="mt-4 flex items-center justify-center gap-3">
             <span className="text-sm text-gray-300">Powered by:</span>
-            <img
-              src="/images/halenza-logo.png"
-              alt="Halenza Technologies"
-              width={688}
-              height={160}
-              className="h-11 w-auto"
-            />
+            <a
+              href="https://halenza.ca/"
+              target="_blank"
+              rel="noopener"
+              className="rounded-sm transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4af37]"
+            >
+              <img
+                src="/images/halenza-logo.png"
+                alt="Halenza Technologies (opens in a new tab)"
+                width={688}
+                height={160}
+                className="h-11 w-auto"
+              />
+            </a>
           </div>
         </div>
       </div>

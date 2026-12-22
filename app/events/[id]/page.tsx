@@ -1,5 +1,6 @@
 "use client"
 
+import { formatTime } from "@/lib/utils"
 import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
@@ -57,13 +58,6 @@ export default function EventDetailPage() {
       year: "numeric",
       month: "long",
       day: "numeric",
-    })
-  }
-
-  const formatEventTime = (dateString: string) => {
-    return new Date(dateString).toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
     })
   }
 
@@ -138,7 +132,7 @@ export default function EventDetailPage() {
             <h1 className="text-2xl font-bold text-gray-900 mb-4">Event Not Found</h1>
             <p className="text-gray-600 mb-8">The event you're looking for doesn't exist or has been removed.</p>
             <Link href="/events">
-              <Button className="bg-[#A67C52] hover:bg-[#8B6F47]">
+              <Button variant="parish" size="site">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Events
               </Button>
@@ -153,15 +147,15 @@ export default function EventDetailPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Back Navigation */}
       <div className="bg-white border-b">
-        <div className="container mx-auto px-4 py-4">
-          <Link href="/events" className="inline-flex items-center text-[#A67C52] hover:text-[#8B6F47] transition-colors">
+        <div className="container mx-auto px-4 py-4 md:px-8">
+          <Link href="/events" className="inline-flex items-center text-[#7A5C36] hover:text-[#8B6F47] transition-colors">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Events
           </Link>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto px-4 py-12 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -171,7 +165,7 @@ export default function EventDetailPage() {
           <div className="mb-8">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
-                <Badge variant="secondary" className="mb-4 bg-[#A67C52] text-white">
+                <Badge variant="secondary" className="mb-4 bg-[#7A5C36] text-white">
                   {event.category}
                 </Badge>
                 <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
@@ -185,7 +179,7 @@ export default function EventDetailPage() {
                   <Button
                     variant="outline"
                     size="icon"
-                    className="flex-shrink-0 border-[#A67C52] text-[#A67C52] hover:bg-[#A67C52] hover:text-white"
+                    className="flex-shrink-0 border-[#7A5C36] text-[#7A5C36] hover:bg-[#7A5C36] hover:text-white"
                   >
                     <Share2 className="w-5 h-5" />
                   </Button>
@@ -284,10 +278,10 @@ export default function EventDetailPage() {
                    {/* Date & Time */}
                    {event.date && (
                    <div className="flex items-start gap-3">
-                     <Calendar className="w-5 h-5 text-[#A67C52] mt-1 flex-shrink-0" />
+                     <Calendar className="w-5 h-5 text-[#7A5C36] mt-1 flex-shrink-0" />
                      <div>
                        <p className="font-medium text-gray-900">{formatEventDate(getEventDate())}</p>
-                       <p className="text-sm text-gray-600">{formatEventTime(getEventDate())}</p>
+                       {event.time && <p className="text-sm text-gray-600">{formatTime(event.time)}</p>}
                      </div>
                    </div>
                    )}
@@ -297,7 +291,7 @@ export default function EventDetailPage() {
                    {event.location && (
                      <>
                        <div className="flex items-start gap-3">
-                         <MapPin className="w-5 h-5 text-[#A67C52] mt-1 flex-shrink-0" />
+                         <MapPin className="w-5 h-5 text-[#7A5C36] mt-1 flex-shrink-0" />
                          <div>
                            <p className="font-medium text-gray-900">Location</p>
                            <p className="text-sm text-gray-600">{event.location}</p>
@@ -311,7 +305,7 @@ export default function EventDetailPage() {
                    {event.registration_form?.enabled ? (
                      <div className="pt-4">
                        <Link href={`/events/${event.id}/register`}>
-                         <Button className="w-full bg-[#A67C52] hover:bg-[#8B6F47] text-white">
+                         <Button variant="parish" size="site" className="w-full">
                            Register for Event
                          </Button>
                        </Link>
@@ -323,7 +317,7 @@ export default function EventDetailPage() {
                          target="_blank" 
                          rel="noopener noreferrer"
                        >
-                         <Button className="w-full bg-[#A67C52] hover:bg-[#8B6F47] text-white">
+                         <Button variant="parish" size="site" className="w-full">
                            Register for Event
                          </Button>
                        </a>

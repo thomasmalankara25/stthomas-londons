@@ -4,6 +4,7 @@ import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { PageHero } from "@/components/page-hero"
 import { Calendar, User, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { MobileMenu } from "@/components/mobile-menu"
@@ -81,35 +82,12 @@ export default function NewsPage() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-[#a67c52] py-16 md:py-24">
-          {/* World map overlay */}
-          <div className="absolute right-0 top-0 h-full w-full ">
-            <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/White-Map-PNG-Image-hZqmVoHdEEN72oz25Yvq0gbNnHBJ7J.png"
-              alt=""
-              fill
-              className="object-cover object-center"
-              style={{ mixBlendMode: "overlay" }}
-            />
-          </div>
-
-          <div className="container relative z-10 mx-auto px-4 md:px-8">
-            <div className="mx-auto max-w-4xl text-center">
-              <div className="mb-6 flex items-center justify-center gap-4">
-                <span className="inline-block h-px w-12 bg-white/60" />
-                <span className="text-sm font-medium tracking-wide text-white/90">Church News</span>
-                <span className="inline-block h-px w-12 bg-white/60" />
-              </div>
-              <h1 className="mb-6 text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
-                Latest News & Updates
-              </h1>
-              <p className="mx-auto max-w-3xl text-lg leading-relaxed text-white/90">
-                Stay informed about the latest happenings, announcements, and developments in our church community.
-                Discover stories of faith, fellowship, and service that inspire our congregation.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          page="news"
+          label="Church News"
+          title="Latest News & Updates"
+          text="Stay informed about the latest happenings, announcements, and developments in our church community. Discover stories of faith, fellowship, and service that inspire our congregation."
+        />
 
         {/* News Runner */}
         <section className="bg-black py-4 overflow-hidden">
@@ -152,10 +130,10 @@ export default function NewsPage() {
             <div className="mb-12 text-center">
               <div className="mb-6 flex items-center justify-center gap-4">
                 <span className="inline-block h-px w-12 bg-[#A67C52]" />
-                <span className="text-sm font-medium tracking-wide text-[#A67C52]">Latest Updates</span>
+                <span className="text-sm font-medium tracking-wide text-[#7A5C36]">Latest Updates</span>
                 <span className="inline-block h-px w-12 bg-[#A67C52]" />
               </div>
-              <h2 className="mb-6 text-3xl font-bold leading-tight text-gray-800 md:text-4xl">Church News</h2>
+              <h2 className="mb-6 text-3xl font-bold leading-tight text-gray-800 md:text-[2.5rem]">Church News</h2>
               <p className="mx-auto max-w-2xl text-lg leading-relaxed text-gray-600">
                 Explore the latest stories and updates from our vibrant church community.
               </p>
@@ -169,7 +147,7 @@ export default function NewsPage() {
             ) : error ? (
               <div className="text-center py-12">
                 <p className="text-red-600 mb-4">{error}</p>
-                <Button onClick={loadNews} className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">
+                <Button variant="parish" size="site" onClick={loadNews}>
                   Try Again
                 </Button>
               </div>
@@ -185,8 +163,8 @@ export default function NewsPage() {
                       onClick={() => handleCategoryChange(category)}
                       className={
                         selectedCategory === category
-                          ? "bg-[#A67C52] text-white hover:bg-[#8B6F47]"
-                          : "border-[#A67C52] text-[#A67C52] hover:bg-[#A67C52] hover:text-white"
+                          ? "bg-[#7A5C36] text-white hover:bg-[#63492A]"
+                          : "border-[#7A5C36] text-[#7A5C36] hover:bg-[#7A5C36] hover:text-white"
                       }
                     >
                       {category}
@@ -206,7 +184,7 @@ export default function NewsPage() {
                             fill
                             className="object-cover"
                           />
-                          <span className="absolute left-4 top-4 rounded-full bg-[#A67C52] px-3 py-1 text-xs font-medium text-white">
+                          <span className="absolute left-4 top-4 rounded-full bg-[#7A5C36] px-3 py-1 text-xs font-medium text-white">
                             {article.category}
                           </span>
                         </div>
@@ -236,7 +214,7 @@ export default function NewsPage() {
 
                           <Button
                             variant="ghost"
-                            className="p-0 text-[#A67C52] hover:text-[#8B6F47] text-sm font-medium h-auto"
+                            className="p-0 text-[#7A5C36] hover:text-[#8B6F47] text-sm font-medium h-auto"
                           >
                             Read More →
                           </Button>
@@ -254,7 +232,7 @@ export default function NewsPage() {
                       size="sm"
                       onClick={() => handlePageChange(currentPage - 1)}
                       disabled={currentPage === 1}
-                      className="border-[#A67C52] text-[#A67C52] hover:bg-[#A67C52] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="border-[#7A5C36] text-[#7A5C36] hover:bg-[#7A5C36] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <ChevronLeft className="h-4 w-4" />
                       Previous
@@ -269,8 +247,8 @@ export default function NewsPage() {
                           onClick={() => handlePageChange(page)}
                           className={`w-10 h-10 ${
                             page === currentPage
-                              ? "bg-[#A67C52] text-white hover:bg-[#8B6F47]"
-                              : "border-[#A67C52] text-[#A67C52] hover:bg-[#A67C52] hover:text-white"
+                              ? "bg-[#7A5C36] text-white hover:bg-[#63492A]"
+                              : "border-[#7A5C36] text-[#7A5C36] hover:bg-[#7A5C36] hover:text-white"
                           }`}
                         >
                           {page}
@@ -283,7 +261,7 @@ export default function NewsPage() {
                       size="sm"
                       onClick={() => handlePageChange(currentPage + 1)}
                       disabled={currentPage === totalPages}
-                      className="border-[#A67C52] text-[#A67C52] hover:bg-[#A67C52] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="border-[#7A5C36] text-[#7A5C36] hover:bg-[#7A5C36] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       Next
                       <ChevronRight className="h-4 w-4" />
@@ -295,9 +273,8 @@ export default function NewsPage() {
                 {currentArticles.length === 0 && !isLoading && (
                   <div className="text-center py-12">
                     <p className="text-gray-500 text-lg mb-4">No news articles found for the selected category.</p>
-                    <Button
+                    <Button variant="parish" size="site"
                       onClick={() => handleCategoryChange("All")}
-                      className="bg-[#A67C52] hover:bg-[#8B6F47] text-white"
                     >
                       View All News
                     </Button>
@@ -319,20 +296,20 @@ export default function NewsPage() {
             </video>
           </div>
           <div className="container relative z-10">
-            <h2 className="mb-6 text-2xl font-semibold text-white md:text-4xl">Join Our Community</h2>
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-white md:text-[2.5rem]">Join Our Community</h2>
             <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-300">
               Be part of our growing church family and experience the joy of fellowship, spiritual growth, and service.
             </p>
             <div className="flex justify-center gap-4">
               <Link href="/register">
-                <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm">
+                <Button variant="parish" size="site">
                   REGISTER NOW
                 </Button>
               </Link>
               {/* Donate Button - Temporarily Hidden */}
               {/* <Button
                 variant="outline"
-                className="text-[#a67c52] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
+                className="text-[#7A5C36] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
               >
                 DONATE FUND
               </Button> */}

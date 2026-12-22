@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { PageHero } from "@/components/page-hero"
 import { Button } from "@/components/ui/button"
 import { MobileMenu } from "@/components/mobile-menu"
 import { ImageSlider } from "@/components/image-slider"
@@ -35,35 +36,13 @@ export default function About() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative bg-[#a67c52] py-16 md:py-24 overflow-hidden">
-          {/* Overlay pattern on the right side */}
-          <div className="absolute top-0 right-0 w-1/2 h-full opacity-20">
-            <Image
-              src="/images/lines-overlay-pattern.png"
-              alt=""
-              fill
-              className="object-cover object-center"
-              style={{ mixBlendMode: "overlay" }}
-            />
-          </div>
-
-          <div className="container mx-auto px-4 md:px-8 relative z-10">
-            <div className="text-center mb-12">
-              <div className="flex items-center justify-center gap-4 mb-6">
-                <div className="w-12 h-px bg-white/60"></div>
-                <span className="text-white/90 text-sm font-medium tracking-wide">About Us</span>
-                <div className="w-12 h-px bg-white/60"></div>
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                Our Story & Heritage
-              </h1>
-              <p className="text-white/90 text-lg max-w-3xl mx-auto leading-relaxed">
-                Discover the rich history and spiritual journey of the Syro-Malankara Catholic Church, rooted in ancient
-                traditions and united in faith.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          page="about"
+          logo
+          label="About Us"
+          title="Our Story & Heritage"
+          text="Discover the rich history and spiritual journey of the Syro-Malankara Catholic Church, rooted in ancient traditions and united in faith."
+        />
 
         {/* History Section */}
         <section className="py-16 bg-white">
@@ -74,9 +53,9 @@ export default function About() {
                 <div>
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-px bg-[#A67C52]"></div>
-                    <span className="text-[#A67C52] text-sm font-medium tracking-wide">Our Heritage</span>
+                    <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Our Heritage</span>
                   </div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight mb-6">Our History</h2>
+                  <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-6">Our History</h2>
                 </div>
 
                 <div className="space-y-6 text-gray-600 leading-relaxed">
@@ -109,7 +88,7 @@ export default function About() {
               </div>
 
               {/* Image Slider */}
-              <div className="lg:sticky lg:top-8  mt-20">
+              <div className="lg:sticky lg:top-28">
                 <ImageSlider  images={galleryImages} />
               </div>
             </div>
@@ -127,7 +106,7 @@ export default function About() {
                 <span className="text-white/90 text-sm font-medium tracking-wide">Our Leadership</span>
                 <div className="w-12 h-px bg-gradient-to-l from-transparent to-[#A67C52]/60"></div>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-6">
+              <h2 className="text-3xl md:text-[2.5rem] font-bold text-white leading-tight mb-6">
                 Faith Rooted in Tradition, Hope Focused on Eternity
               </h2>
               <p className="text-white/80 text-lg max-w-3xl mx-auto leading-relaxed">
@@ -156,7 +135,7 @@ export default function About() {
                   
                   <div className="relative z-10">
                     <h3 className="text-xl font-semibold mb-2 text-white">HOLY FATHER POPE LEO XIV</h3>
-                    <p className="text-[#A67C52] font-medium mb-4">Supreme Pontiff, Catholic Church</p>
+                    <p className="text-[#D4B896] font-medium mb-4">Supreme Pontiff, Catholic Church</p>
                     <p className="text-white/80 leading-relaxed text-sm">
                       The Syro Malankara Catholic Church proudly stands in profound communion with the Universal Catholic Church. 
                       Guided by the spiritual leadership and teachings of the Holy Father, we cherish and uphold our shared faith, 
@@ -186,7 +165,7 @@ export default function About() {
                   
                   <div className="relative z-10">
                     <h3 className="text-xl font-semibold mb-2 text-white">HIS BEATITUDE BASELIOS CARDINAL CLEEMIS CATHOLICOS</h3>
-                    <p className="text-[#A67C52] font-medium mb-4">Major Archbishop-Catholicos</p>
+                    <p className="text-[#D4B896] font-medium mb-4">Major Archbishop-Catholicos</p>
                     <p className="text-white/80 leading-relaxed text-sm">
                     Cardinal Baselios Cleemis Catholicos, Major Archbishop of the Syro-Malankara Catholic Church since 2007 and a Cardinal since 2012, leads with deep faith, unity, and tradition, fostering communion with the Holy See, ecumenical dialogue, and pastoral care.
                     </p>
@@ -213,7 +192,7 @@ export default function About() {
                   
                   <div className="relative z-10">
                     <h3 className="text-xl font-semibold mb-2 text-white">HIS EXCELLENCY MOST REV. DR. PHILIPOS MAR STEPHANOS</h3>
-                    <p className="text-[#A67C52] font-medium mb-4">Bishop of the Eparchy of St Mary, Queen of Peace, USA & Canada</p>
+                    <p className="text-[#D4B896] font-medium mb-4">Bishop of the Eparchy of St Mary, Queen of Peace, USA & Canada</p>
                     <p className="text-white/80 leading-relaxed text-sm">
                     His Excellency Most Rev. Dr. Philipos Mar Stephanos, Bishop of the Syro-Malankara Catholic Eparchy of the U.S. and Canada since 2017, shepherds the faithful with humility and care, dedicated to youth, families, and building a vibrant Malankara Catholic community.
                     </p>
@@ -229,7 +208,7 @@ export default function About() {
         <section className="py-16 bg-[#F5F1EB]">
           <div className="container mx-auto px-4 md:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight mb-6">Our Mission & Values</h2>
+              <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-6">Our Mission & Values</h2>
               <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
                 We are committed to preserving our ancient traditions while serving our community with love and
                 compassion.
@@ -305,20 +284,20 @@ export default function About() {
             </video>
           </div>
           <div className="container relative z-10">
-            <h2 className="mb-6 text-2xl font-semibold text-white md:text-4xl">Join Our Community</h2>
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-white md:text-[2.5rem]">Join Our Community</h2>
             <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-300">
               Be part of our growing church family and experience the joy of fellowship, spiritual growth, and service.
             </p>
             <div className="flex justify-center gap-4">
               <Link href="/register">
-                <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm">
+                <Button variant="parish" size="site">
                   REGISTER NOW
                 </Button>
               </Link>
               {/* Donate Button - Temporarily Hidden */}
               {/* <Button
                 variant="outline"
-                className="text-[#a67c52] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
+                className="text-[#7A5C36] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
               >
                 DONATE FUND
               </Button> */}

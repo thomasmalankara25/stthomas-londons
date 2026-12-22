@@ -124,7 +124,7 @@ export default function AlbumPage() {
     return (
       <div className="min-h-screen bg-[#f8f4ef]">
         <Navigation />
-        <div className="container mx-auto px-4 md:px-6 py-16">
+        <div className="container mx-auto px-4 md:px-8 py-16">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-200 rounded w-1/4 mb-4"></div>
             <div className="h-12 bg-gray-200 rounded w-1/2 mb-6"></div>
@@ -145,12 +145,12 @@ export default function AlbumPage() {
     return (
       <div className="min-h-screen bg-[#f8f4ef]">
         <Navigation />
-        <div className="container mx-auto px-4 md:px-6 py-16 text-center">
+        <div className="container mx-auto px-4 md:px-8 py-16 text-center">
           <Camera className="w-16 h-16 text-gray-400 mx-auto mb-4" />
           <h2 className="text-2xl font-semibold text-gray-900 mb-2">Album not found</h2>
           <p className="text-gray-600 mb-6">The album you're looking for doesn't exist or has been removed.</p>
           <Link href="/gallery">
-            <Button className="bg-[#8B6F47] hover:bg-[#A67C52] text-white">
+            <Button variant="parish" size="site">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Gallery
             </Button>
@@ -164,7 +164,7 @@ export default function AlbumPage() {
   return (
     <div className="min-h-screen bg-[#f8f4ef]">
 
-      <div className="container mx-auto px-4 md:px-6 py-8">
+      <div className="container mx-auto px-4 md:px-8 py-8">
         {/* Back Button */}
         <Link href="/gallery" className="inline-flex items-center gap-2 text-[#8B6F47] hover:text-[#A67C52] mb-8">
           <ArrowLeft className="w-4 h-4" />
@@ -186,7 +186,7 @@ export default function AlbumPage() {
                 </Badge>
               </div>
               
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              <h1 className="text-3xl md:text-[2.5rem] font-bold text-gray-900 mb-4">
                 {album.title}
               </h1>
               

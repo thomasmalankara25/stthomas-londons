@@ -140,7 +140,7 @@ export function NewsCarousel() {
 
       {/* Carousel Container */}
       <div className="overflow-hidden">
-        <div className="px-8 md:px-12 lg:px-16">
+        <div className={news.length > itemsPerView ? "px-12" : "-mx-3"}>
           <motion.div
             className="flex transition-transform duration-500 ease-in-out"
             style={{
@@ -154,9 +154,9 @@ export function NewsCarousel() {
                   itemsPerView === 1 ? "w-full" : itemsPerView === 2 ? "w-1/2" : "w-1/3"
                 }`}
               >
-                <motion.div whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
-                  <Card className="h-full overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                    <div className="relative h-48 overflow-hidden">
+                <motion.div className="h-full" whileHover={{ y: -5 }} transition={{ duration: 0.2 }}>
+                  <Card className="h-full overflow-hidden rounded-[20px] hover:shadow-lg transition-shadow duration-300 flex flex-col">
+                    <div className="relative h-48 shrink-0 overflow-hidden">
                       <Image
                         src={article.image_url || "/placeholder.svg?height=200&width=400"}
                         alt={article.title}
@@ -168,8 +168,8 @@ export function NewsCarousel() {
                       </div>
                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                     </div>
-                    <CardContent className="p-4">
-                      <div className="space-y-3">
+                    <CardContent className="flex flex-1 flex-col p-4">
+                      <div className="flex flex-1 flex-col gap-3">
                         <div className="flex items-center justify-between text-xs text-gray-500">
                           <span>By {article.author}</span>
                           <span>{formatDate(article.created_at)}</span>
@@ -183,11 +183,11 @@ export function NewsCarousel() {
                             dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.description || '') }}
                           />
                         </p>
-                        <Link href={`/news/${article.id}`}>
+                        <Link href={`/news/${article.id}`} className="mt-auto">
                           <Button
-                            variant="outline"
-                            size="sm"
-                            className="w-full mt-3 text-[#8B6F47] border-[#8B6F47] hover:bg-[#8B6F47] hover:text-white bg-transparent"
+                            variant="parishOutline"
+                            size="site"
+                            className="w-full"
                           >
                             Read More
                           </Button>

@@ -59,7 +59,7 @@ export function Navigation() {
       initial="hidden"
       animate="visible"
     >
-      <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+      <div className="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -101,7 +101,7 @@ export function Navigation() {
 
         {/* Desktop Navigation */}
         <motion.nav
-          className="hidden md:flex items-center gap-8"
+          className="hidden lg:flex items-center gap-8"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3, staggerChildren: 0.1 }}
@@ -151,7 +151,7 @@ export function Navigation() {
 
         {/* Right Side Actions */}
         <motion.div
-          className="flex items-center gap-4"
+          className="flex items-center gap-4 lg:hidden"
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -163,7 +163,7 @@ export function Navigation() {
             whileTap="tap"
             className="hidden md:block"
           >
-            <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-4 md:px-6 py-2 text-sm font-medium tracking-wide rounded-sm transition-all duration-200 hover:shadow-lg">
+            <Button variant="parish" size="site">
               DONATE FUND
             </Button>
           </motion.div> */}

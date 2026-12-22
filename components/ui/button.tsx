@@ -18,12 +18,17 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        // The public site's two buttons. White on this brown is easy to read (6.2 to 1).
+        parish: "bg-[#7A5C36] uppercase tracking-wide text-white hover:bg-[#63492A]",
+        parishOutline:
+          "border border-[#7A5C36] bg-transparent uppercase tracking-wide text-[#7A5C36] hover:bg-[#7A5C36] hover:text-white",
       },
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 rounded-md px-3",
         lg: "h-11 rounded-md px-8",
         icon: "h-10 w-10",
+        site: "h-11 px-7",
       },
     },
     defaultVariants: {

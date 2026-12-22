@@ -7,6 +7,7 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { useParams } from "next/navigation"
 import Link from "next/link"
+import { formatTime } from "@/lib/utils"
 import { ArrowLeft, Calendar, Clock, MapPin, Users, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -127,7 +128,7 @@ export default function EventRegistration() {
             <h2 className="text-2xl font-bold text-gray-800 mb-2">Event Not Found</h2>
             <p className="text-gray-600 mb-6">{error || "The event you're looking for doesn't exist."}</p>
             <Link href="/events">
-              <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">View All Events</Button>
+              <Button variant="parish" size="site">View All Events</Button>
             </Link>
           </CardContent>
         </Card>
@@ -143,7 +144,7 @@ export default function EventRegistration() {
             <h2 className="text-2xl font-bold text-gray-800 mb-2">Registration Not Available</h2>
             <p className="text-gray-600 mb-6">This event does not require registration.</p>
             <Link href="/events">
-              <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">View All Events</Button>
+              <Button variant="parish" size="site">View All Events</Button>
             </Link>
           </CardContent>
         </Card>
@@ -163,7 +164,7 @@ export default function EventRegistration() {
             </p>
             <div className="space-y-2">
               <Link href="/events">
-                <Button className="w-full bg-[#A67C52] hover:bg-[#8B6F47] text-white">View All Events</Button>
+                <Button variant="parish" size="site" className="w-full">View All Events</Button>
               </Link>
               <Link href="/">
                 <Button variant="outline" className="w-full">
@@ -181,7 +182,7 @@ export default function EventRegistration() {
     <div className="min-h-screen bg-[#f8f4ef]">
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
-        <div className="container mx-auto px-4 md:px-6 py-4">
+        <div className="container mx-auto px-4 md:px-8 py-4">
           <Link href="/events" className="flex items-center gap-2 text-[#8B6F47] hover:text-[#A67C52]">
             <ArrowLeft className="w-4 h-4" />
             <span className="font-medium">Back to Events</span>
@@ -189,7 +190,7 @@ export default function EventRegistration() {
         </div>
       </header>
 
-      <div className="container mx-auto px-4 md:px-6 py-8">
+      <div className="container mx-auto px-4 md:px-8 py-8">
         <div className="max-w-4xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Event Details */}
@@ -217,25 +218,25 @@ export default function EventRegistration() {
                   <div className="grid grid-cols-2 gap-4">
                     {event.date && (
                     <div className="flex items-center gap-2 text-gray-600">
-                      <Calendar className="w-4 h-4 text-[#A67C52]" />
+                      <Calendar className="w-4 h-4 text-[#7A5C36]" />
                       <span className="text-sm">{(event.date)}</span>
                     </div>
                     )}
                     {event.time && (
                     <div className="flex items-center gap-2 text-gray-600">
-                      <Clock className="w-4 h-4 text-[#A67C52]" />
-                      <span className="text-sm">{event.time}</span>
+                      <Clock className="w-4 h-4 text-[#7A5C36]" />
+                      <span className="text-sm">{formatTime(event.time)}</span>
                     </div>
                     )}
                     {event.location && (
                     <div className="flex items-center gap-2 text-gray-600">
-                      <MapPin className="w-4 h-4 text-[#A67C52]" />
+                      <MapPin className="w-4 h-4 text-[#7A5C36]" />
                       <span className="text-sm">{event.location}</span>
                     </div>
                     )}
                     {event.attendees && (
                     <div className="flex items-center gap-2 text-gray-600">
-                      <Users className="w-4 h-4 text-[#A67C52]" />
+                      <Users className="w-4 h-4 text-[#7A5C36]" />
                       <span className="text-sm">{event.attendees}</span>
                     </div>
                     )}
@@ -271,7 +272,7 @@ export default function EventRegistration() {
                                   value={option}
                                   checked={formData[field.id] === option}
                                   onChange={(e) => handleInputChange(field.id, e.target.value)}
-                                  className="w-4 h-4 text-[#A67C52] focus:ring-[#A67C52]"
+                                  className="w-4 h-4 text-[#7A5C36] focus:ring-[#A67C52]"
                                   required={field.required}
                                 />
                                 <label htmlFor={`${field.id}_${optIdx}`} className="text-sm text-gray-700 cursor-pointer">
@@ -289,7 +290,7 @@ export default function EventRegistration() {
                                   id={`${field.id}_${optIdx}`}
                                   checked={((formData[field.id] as string[]) || []).includes(option)}
                                   onChange={(e) => handleCheckboxChange(field.id, option, e.target.checked)}
-                                  className="w-4 h-4 text-[#A67C52] focus:ring-[#A67C52] rounded"
+                                  className="w-4 h-4 text-[#7A5C36] focus:ring-[#A67C52] rounded"
                                 />
                                 <label htmlFor={`${field.id}_${optIdx}`} className="text-sm text-gray-700 cursor-pointer">
                                   {option}
@@ -311,10 +312,9 @@ export default function EventRegistration() {
                     ))}
 
                     <div className="pt-4">
-                      <Button
+                      <Button variant="parish" size="site"
                         type="submit"
-                        disabled={isSubmitting}
-                        className="w-full bg-[#A67C52] hover:bg-[#8B6F47] text-white"
+                        disabled={isSubmitting} className="w-full"
                       >
                         {isSubmitting ? "Registering..." : "Register for Event"}
                       </Button>

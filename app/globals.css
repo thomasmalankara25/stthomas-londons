@@ -218,3 +218,94 @@ main {
 .rich-text-content a {
   @apply text-blue-600 underline;
 }
+
+/* Top areas: a slow picture, a brown tint that keeps white text readable, and soft light. */
+.hero-photo {
+  animation: hero-drift 30s ease-in-out infinite alternate;
+}
+.hero-fade {
+  animation: hero-appear 1.2s ease-out both;
+}
+.hero-tint {
+  background:
+    radial-gradient(ellipse 60% 85% at 50% 50%, rgba(66, 42, 22, 0.55), rgba(66, 42, 22, 0) 100%),
+    linear-gradient(rgba(84, 55, 30, 0.66), rgba(84, 55, 30, 0.62));
+}
+/* On phones the text reaches the edges, so the whole picture is a little darker. */
+@media (max-width: 767px) {
+  .hero-tint {
+    background: rgba(74, 48, 26, 0.76);
+  }
+}
+.hero-rays {
+  position: absolute;
+  inset: -60% -20% -20%;
+  background: repeating-conic-gradient(
+    from 0deg at 72% 12%,
+    rgba(255, 214, 140, 0) 0deg,
+    rgba(255, 214, 140, 0.13) 5deg,
+    rgba(255, 214, 140, 0) 11deg,
+    rgba(255, 214, 140, 0) 17deg
+  );
+  -webkit-mask-image: radial-gradient(circle at 72% 12%, #000 0, rgba(0, 0, 0, 0.5) 35%, transparent 72%);
+  mask-image: radial-gradient(circle at 72% 12%, #000 0, rgba(0, 0, 0, 0.5) 35%, transparent 72%);
+  transform-origin: 72% 12%;
+  animation: hero-sway 22s ease-in-out infinite alternate;
+}
+.hero-spark {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 9999px;
+  background: #ffe2a8;
+  box-shadow: 0 0 8px 2px rgba(255, 205, 120, 0.55);
+  opacity: 0;
+  animation: hero-rise linear infinite;
+}
+.special-band {
+  background: linear-gradient(105deg, #4a101a 0%, #7a1e2c 45%, #5c1421 100%);
+  border-top: 3px solid #d8b36a;
+  border-bottom: 3px solid #d8b36a;
+}
+.special-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 0%, rgba(233, 201, 135, 0.28), transparent 55%);
+  animation: hero-glow 6s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+@keyframes hero-appear {
+  from { opacity: 0; }
+}
+@keyframes hero-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(5deg); }
+}
+@keyframes hero-glow {
+  from { opacity: 0.5; }
+}
+@keyframes hero-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 0.75; }
+  70% { opacity: 0.45; }
+  100% { transform: translate3d(28px, -520px, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo, .hero-fade, .hero-rays, .special-band::before { animation: none; }
+  .hero-spark { display: none; }
+}
+
+/* The church picture on Home melts into the sky instead of ending in a hard edge. */
+.hero-church {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 88%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 88%, transparent 99%);
+}
+@media (max-width: 1023px) {
+  .hero-church {
+    -webkit-mask-image: linear-gradient(#000 82%, transparent 98%);
+    mask-image: linear-gradient(#000 82%, transparent 98%);
+  }
+}

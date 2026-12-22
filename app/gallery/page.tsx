@@ -4,6 +4,7 @@ import { parseLocalDate } from "@/lib/utils"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { PageHero } from "@/components/page-hero"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -90,40 +91,19 @@ export default function GalleryPage() {
     <div className="min-h-screen bg-[#f8f4ef]">
       
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#a67c52] py-16 md:py-24">
-          {/* World map overlay */}
-          <div className="absolute right-0 top-0 h-full w-full ">
-            <Image
-              src="https://www.vhv.rs/dpng/f/2-25283_wave-png.png"
-              alt=""
-              fill
-              className="object-cover object-center"
-              style={{ mixBlendMode: "overlay" }}
-            />
-          </div>
-
-          <div className="container relative z-10 mx-auto px-4 md:px-8">
-            <div className="mx-auto max-w-4xl text-center">
-              <div className="mb-6 flex items-center justify-center gap-4">
-                <span className="inline-block h-px w-12 bg-white/60" />
-                <span className="text-sm font-medium tracking-wide text-white/90">Church Memories</span>
-                <span className="inline-block h-px w-12 bg-white/60" />
-              </div>
-              <h1 className="mb-6 text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
-                Gallery
-              </h1>
-              <p className="mx-auto max-w-3xl text-lg leading-relaxed text-white/90">
-              A glimpse of our church life—worship, fellowship, and community moments captured in faith and love
-              </p>
-            </div>
-          </div>
-        </section>
+      <PageHero
+        page="gallery"
+        slides={isLoading ? null : albums.flatMap((album) => album.image_url || []).slice(0, 5)}
+        label="Church Memories"
+        title="Gallery"
+        text="A glimpse of our church life: worship, fellowship, and community moments captured in faith and love."
+      />
 
       {/* Albums Section */}
       <section className="py-16">
-        <div className="container mx-auto px-4 md:px-6">
+        <div className="container mx-auto px-4 md:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-900 mb-4">
               Our Photo Albums
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -183,7 +163,7 @@ export default function GalleryPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredAlbums.map((album) => (
-                <Card key={album.id} className="group overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <Card key={album.id} className="group overflow-hidden rounded-[20px] hover:shadow-lg transition-shadow duration-300">
                   <div className="relative h-64 bg-gray-100 overflow-hidden">
                     {album.image_url ? (
                       <Image 
@@ -226,7 +206,7 @@ export default function GalleryPage() {
                       {album.description}
                     </p>
                     <Link href={`/gallery/${album.id}`}>
-                      <Button className="w-full bg-[#8B6F47] hover:bg-[#A67C52] text-white">
+                      <Button variant="parish" size="site" className="w-full">
                         View Album
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
