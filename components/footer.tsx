@@ -51,6 +51,11 @@ export function Footer() {
                   Register
                 </a>
               </li>
+              <li>
+                <a href="/contact" className="text-gray-300 hover:text-[#d4af37] transition-colors">
+                  Contact
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -77,7 +82,19 @@ export function Footer() {
         </div>
 
         <div className="border-t border-gray-700 mt-8 pt-6 text-center">
-          <p className="text-gray-400 text-sm">© 2024 St. Thomas Malankara Catholic Church. All rights reserved.</p>
+          <p className="text-gray-400 text-sm" suppressHydrationWarning>
+            © {new Date().getFullYear()} St. Thomas Malankara Catholic Church. All rights reserved.
+          </p>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <span className="text-sm text-gray-300">Powered by:</span>
+            <img
+              src="/images/halenza-logo.png"
+              alt="Halenza Technologies"
+              width={688}
+              height={160}
+              className="h-11 w-auto"
+            />
+          </div>
         </div>
       </div>
     </footer>

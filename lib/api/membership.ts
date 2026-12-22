@@ -20,8 +20,10 @@ export interface MembershipRegistrationData {
 }
 
 export const membershipService = {
-  async create(data: MembershipRegistrationData): Promise<MembershipRegistration> {
-    const { data: result, error } = await supabase
+  async create(data: MembershipRegistrationData): Promise<void> {
+    // Visitors may add a registration but never read registrations back,
+    // so do not ask the database to return the new row.
+    const { error } = await supabase
       .from("membership_registrations")
       .insert({
         email: data.email,
@@ -40,14 +42,10 @@ export const membershipService = {
         spouse_date_of_confirmation: data.spouseDateOfConfirmation || null,
         additional_members: data.additionalMembers,
       })
-      .select()
-      .single()
 
     if (error) {
       throw new Error(`Failed to create membership registration: ${error.message}`)
     }
-
-    return result
   },
 
   async getAll(): Promise<MembershipRegistration[]> {
@@ -79,14 +77,12 @@ export const membershipService = {
   async updateStatus(
     id: number,
     status: "pending" | "approved" | "rejected",
-    processedBy?: number,
     notes?: string,
   ): Promise<MembershipRegistration> {
     const { data, error } = await supabase
       .from("membership_registrations")
       .update({
         registration_status: status,
-        processed_by: processedBy || null,
         notes: notes || null,
       })
       .eq("id", id)

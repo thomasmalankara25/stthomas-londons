@@ -1,5 +1,6 @@
 "use client"
 
+import { parseLocalDate } from "@/lib/utils"
 import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import Image from "next/image"
@@ -86,7 +87,7 @@ export default function AlbumPage() {
   }
 
   const formatDate = (value: string) => {
-    const d = new Date(value)
+    const d = parseLocalDate(value)
     return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
   }
 

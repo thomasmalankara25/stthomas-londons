@@ -1,3 +1,5 @@
+import { supabase } from "./supabase"
+
 export interface S3UploadResult {
   success: boolean
   presignedUrl?: string
@@ -9,14 +11,21 @@ export interface S3UploadResult {
 export async function uploadFileToS3(file: File): Promise<S3UploadResult> {
   try {
     // Step 1: Get presigned URL from our API
+    const { data } = await supabase.auth.getSession()
+    if (!data.session) {
+      throw new Error('Your sign-in has ended. Please sign in again.')
+    }
+
     const presignResponse = await fetch('/api/s3/presign', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${data.session.access_token}`,
       },
       body: JSON.stringify({
         filename: file.name,
         contentType: file.type,
+        size: file.size,
       }),
     })
 

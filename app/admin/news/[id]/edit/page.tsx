@@ -3,7 +3,7 @@
 import type React from "react"
 
 import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useParams } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, Upload, X } from "lucide-react"
@@ -25,7 +25,8 @@ const categories = [
   "Liturgical",
 ]
 
-export default function EditNews({ params }: { params: { id: string } }) {
+export default function EditNews() {
+  const params = useParams<{ id: string }>()
   const [formData, setFormData] = useState({
     title: "",
     description: "",

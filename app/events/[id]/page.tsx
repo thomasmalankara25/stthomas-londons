@@ -1,5 +1,6 @@
 "use client"
 
+import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
 import Image from "next/image"
@@ -49,7 +50,9 @@ export default function EventDetailPage() {
   }, [eventId])
 
   const formatEventDate = (dateString: string) => {
-    return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-US", {
+    const date = new Date(`${dateString}T00:00:00`)
+    if (isNaN(date.getTime())) return dateString
+    return date.toLocaleDateString("en-US", {
       weekday: "long",
       year: "numeric",
       month: "long",
@@ -266,7 +269,7 @@ export default function EventDetailPage() {
                      <h3 className="text-lg font-semibold text-gray-800">Description</h3>
                      <div 
                        className="rich-text-content text-gray-600 leading-relaxed"
-                       dangerouslySetInnerHTML={{ __html: event.description || '' }}
+                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(event.description || '') }}
                      />
                    </div>
                  </CardContent>

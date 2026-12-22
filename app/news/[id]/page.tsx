@@ -1,7 +1,9 @@
 "use client"
 
+import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { useParams } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, Calendar, User, Facebook, X, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -9,7 +11,8 @@ import { MobileMenu } from "@/components/mobile-menu"
 import { newsService } from "@/lib/api/news"
 import type { News } from "@/lib/supabase"
 
-export default function NewsArticle({ params }: { params: { id: string } }) {
+export default function NewsArticle() {
+  const params = useParams<{ id: string }>()
   const [article, setArticle] = useState<News | null>(null)
   const [relatedNews, setRelatedNews] = useState<News[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -189,7 +192,7 @@ export default function NewsArticle({ params }: { params: { id: string } }) {
                   <h3 className="text-lg font-semibold text-gray-800">Description</h3>
                   <div 
                     className="rich-text-content text-gray-600 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: article.description || '' }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.description || '') }}
                   />
                 </div>
 
@@ -199,7 +202,7 @@ export default function NewsArticle({ params }: { params: { id: string } }) {
                     <h3 className="text-lg font-semibold text-gray-800">Full Content</h3>
                     <div 
                       className="rich-text-content text-gray-600 leading-relaxed"
-                      dangerouslySetInnerHTML={{ __html: article.content }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.content) }}
                     />
                   </div>
                 )}
@@ -255,7 +258,7 @@ export default function NewsArticle({ params }: { params: { id: string } }) {
               <div className="prose prose-lg max-w-none mb-12">
               <div 
                     className="rich-text-content text-gray-600 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: article.content || '' }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.content || '') }}
                   />
                
               </div>
@@ -330,7 +333,7 @@ export default function NewsArticle({ params }: { params: { id: string } }) {
                           </h3>
                           <div 
                     className="rich-text-content  line-clamp-2 text-gray-600 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: relatedArticle.description || '' }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(relatedArticle.description || '') }}
                   />
                         
                         </div>

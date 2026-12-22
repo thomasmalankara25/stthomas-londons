@@ -24,7 +24,7 @@ export interface UpdateEventData extends Partial<CreateEventData> {
 
 export interface RegistrationData {
   event_id: number
-  registration_data: Record<string, string>
+  registration_data: Record<string, string | string[]>
 }
 
 export class EventsService {
@@ -110,15 +110,15 @@ export class EventsService {
     }
   }
 
-  async registerForEvent(registrationData: RegistrationData): Promise<EventRegistration> {
-    const { data, error } = await supabase.from("event_registrations").insert([registrationData]).select().single()
+  async registerForEvent(registrationData: RegistrationData): Promise<void> {
+    // Visitors may add a registration but never read registrations back,
+    // so do not ask the database to return the new row.
+    const { error } = await supabase.from("event_registrations").insert([registrationData])
 
     if (error) {
       console.error("Error registering for event:", error)
       throw new Error("Failed to register for event")
     }
-
-    return data
   }
 
   async getEventRegistrations(eventId: number): Promise<EventRegistration[]> {

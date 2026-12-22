@@ -1,19 +1,17 @@
 import { createClient } from "@supabase/supabase-js"
 
-const supabaseUrl = "https://bnnyldxlkpqxefvysagh.supabase.co"
-const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJubnlsZHhsa3BxeGVmdnlzYWdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTA0MzA0MDksImV4cCI6MjA2NjAwNjQwOX0.iBisOaUAq_v6zJT5TtmRCyvFb65CWB5UQwV4Os9dDso"
-export const supabase = createClient(supabaseUrl!, supabaseAnonKey!)
+// These two values are public by design: every visitor's browser uses them.
+// What a visitor may read or change is decided by the database rules in
+// scripts/security/, never by hiding this key.
+export const supabaseUrl =
+  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://bnnyldxlkpqxefvysagh.supabase.co"
+export const supabaseAnonKey =
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJubnlsZHhsa3BxeGVmdnlzYWdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTA0MzA0MDksImV4cCI6MjA2NjAwNjQwOX0.iBisOaUAq_v6zJT5TtmRCyvFb65CWB5UQwV4Os9dDso"
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
 // Types
-export interface User {
-  id: number
-  email: string
-  password_hash: string
-  role: "admin" | "editor"
-  created_at: string
-  updated_at: string
-}
-
 export interface News {
   id: number
   title: string

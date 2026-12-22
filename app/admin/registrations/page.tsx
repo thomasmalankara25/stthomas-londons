@@ -1,5 +1,7 @@
 "use client"
 
+import { csvCell, parseLocalDate } from "@/lib/utils"
+import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -61,7 +63,7 @@ export default function RegistrationsPage() {
   }
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+    return parseLocalDate(dateString).toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -71,7 +73,7 @@ export default function RegistrationsPage() {
   }
 
   const formatEventDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+    return parseLocalDate(dateString).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -86,12 +88,12 @@ export default function RegistrationsPage() {
 
     // Create CSV content
     const headers = event.registration_form.fields.map((field) => field.label)
-    const csvHeaders = ["Registration Date", ...headers].join(",")
+    const csvHeaders = ["Registration Date", ...headers].map(csvCell).join(",")
 
     const csvRows = event.registrations.map((registration) => {
       const registrationDate = formatDate(registration.created_at)
       const values = event.registration_form!.fields.map((field) => registration.registration_data[field.id] || "")
-      return [registrationDate, ...values].map((value) => `"${value}"`).join(",")
+      return [registrationDate, ...values].map(csvCell).join(",")
     })
 
     const csvContent = [csvHeaders, ...csvRows].join("\n")
@@ -300,7 +302,7 @@ export default function RegistrationsPage() {
                         </div>
                         <CardDescription className="mb-3">  <div 
                        className="rich-text-content text-gray-600 leading-relaxed"
-                       dangerouslySetInnerHTML={{ __html: event.description || '' }}
+                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(event.description || '') }}
                      /></CardDescription>
                         <div className="flex items-center gap-4 text-sm text-gray-600">
                           <div className="flex items-center gap-1">

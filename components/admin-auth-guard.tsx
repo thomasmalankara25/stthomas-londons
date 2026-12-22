@@ -16,17 +16,20 @@ export function AdminAuthGuard({ children }: AdminAuthGuardProps) {
   const router = useRouter()
 
   useEffect(() => {
-    const checkAuth = () => {
-      const authenticated = authService.isAuthenticated()
-      setIsAuthenticated(authenticated)
-      setIsLoading(false)
+    let active = true
 
-      if (!authenticated) {
-        router.push("/admin/login")
-      }
+    const checkAuth = async () => {
+      const user = await authService.verify().catch(() => null)
+      if (!active) return
+      setIsAuthenticated(user !== null)
+      setIsLoading(false)
+      if (!user) router.replace("/admin/login")
     }
 
     checkAuth()
+    return () => {
+      active = false
+    }
   }, [router])
 
   if (isLoading) {

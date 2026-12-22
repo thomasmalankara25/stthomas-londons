@@ -48,8 +48,8 @@ export function AdminNavigation() {
     return pathname.startsWith(href)
   }
 
-  const handleLogout = () => {
-    authService.logout()
+  const handleLogout = async () => {
+    await authService.logout()
     router.push("/admin/login")
   }
 

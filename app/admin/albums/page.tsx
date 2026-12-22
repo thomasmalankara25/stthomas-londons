@@ -18,6 +18,7 @@ import { Plus,ArrowLeft, Edit, Trash2, Calendar, Camera, Upload, X } from "lucid
 import { supabase } from "@/lib/supabase"
 import { toast } from "sonner"
 import { authService } from "@/lib/auth"
+import { uploadFileToS3 } from "@/lib/s3-upload"
 
 interface Album {
   id: string
@@ -74,7 +75,6 @@ export default function AdminAlbumsPage() {
   const loadAlbums = async () => {
     try {
       setIsLoading(true)
-      console.log("Loading albums...")
       const { data, error } = await supabase
         .from("albums")
         .select("id, title, description, date, category, image_url, image_count, created_at")
@@ -85,7 +85,6 @@ export default function AdminAlbumsPage() {
         throw error
       }
       
-      console.log("Albums loaded:", data)
       setAlbums(data || [])
     } catch (err) {
       console.error("Failed to fetch albums:", err)
@@ -141,36 +140,11 @@ export default function AdminAlbumsPage() {
   }
 
   const uploadImageToS3 = async (file: File): Promise<string> => {
-    const contentType = file.type || 'application/octet-stream'
-
-    // 1) Ask server for a presigned URL
-    const presignRes = await fetch('/api/s3/presign', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ filename: file.name, contentType })
-    })
-
-    if (!presignRes.ok) {
-      throw new Error('Failed to get presigned URL')
+    const result = await uploadFileToS3(file)
+    if (!result.success || !result.s3Url) {
+      throw new Error(result.error || 'Failed to upload image')
     }
-
-    const { presignedUrl } = await presignRes.json()
-    if (!presignedUrl) throw new Error('Missing presigned URL in response')
-
-    // 2) Upload the file to S3 using the presigned URL
-    const putRes = await fetch(presignedUrl, {
-      method: 'PUT',
-      headers: { 'Content-Type': contentType },
-      body: file
-    })
-
-    if (!putRes.ok) {
-      throw new Error('Failed to upload file to S3')
-    }
-
-    // 3) The public URL is the presignedUrl without the query string
-    const publicUrl = presignedUrl.split('?')[0]
-    return publicUrl
+    return result.s3Url
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -223,7 +197,7 @@ export default function AdminAlbumsPage() {
       
     } catch (error) {
       console.error('Error creating album:', error)
-      toast.error("Failed to create album. Please try again.")
+      toast.error(error instanceof Error ? error.message : "Failed to create album. Please try again.")
     } finally {
       setIsSubmitting(false)
     }
@@ -393,7 +367,7 @@ export default function AdminAlbumsPage() {
       
     } catch (error) {
       console.error('Error updating album:', error)
-      toast.error("Failed to update album. Please try again.")
+      toast.error(error instanceof Error ? error.message : "Failed to update album. Please try again.")
     } finally {
       setIsSubmitting(false)
     }
