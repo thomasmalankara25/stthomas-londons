@@ -56,11 +56,6 @@ export function Footer() {
                   Contact
                 </a>
               </li>
-              <li>
-                <a href="/privacy" className="text-gray-300 hover:text-[#d4af37] transition-colors">
-                  Privacy
-                </a>
-              </li>
             </ul>
           </div>
 

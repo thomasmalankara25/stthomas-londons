@@ -474,14 +474,6 @@ export default function RegisterPage() {
                 ))}
               </div>
 
-              <p className="text-center text-sm text-gray-600">
-                We use these details only for parish records and to contact your family. Read our{" "}
-                <Link href="/privacy" className="underline text-[#8B6F47]">
-                  privacy notice
-                </Link>
-                .
-              </p>
-
               <div className="flex justify-center pt-6">
                 <Button
                   type="submit"

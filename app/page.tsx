@@ -355,7 +355,7 @@ export default function Home() {
                   icon: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo8-xhPxka6RrqmTOlUGzMa5kzbAgVYNGe.png",
                   title: "MCCL",
                   description:
-                    "The Malankara Catholic Children's League brings our children and teens together to grow in prayer, friendship, and their Malankara Catholic identity.",
+                    "Our monthly prayer meetings offer spiritual reflection and fellowship through Rosary, Bible readings, songs, and prayers, followed by light refreshments and community bonding.",
                 },
                 {
                   icon: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo9-6S7okpqnbAhalrdy5ihLYqXzorEsyV.png",

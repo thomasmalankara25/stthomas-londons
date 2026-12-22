@@ -28,7 +28,7 @@ This only adds things. The live site does not change.
 
 ## 4. Put the new code live
 1. Push this code to a new branch. Vercel makes a preview address for it.
-2. On the preview: open every page, then sign in at `/admin` with the new login. Have the parish priest approve the wording (step 7).
+2. On the preview: open every page, then sign in at `/admin` with the new login.
    The preview uses the real database, so do not delete anything while testing.
 3. Merge the branch into `main`. Vercel publishes it in a few minutes.
 
@@ -51,11 +51,7 @@ developer before changing it.
    the plan first.
 5. Look at AWS CloudTrail and Billing for anything you do not recognize.
 
-## 7. Read before publishing
-The parish priest should approve the wording on `/privacy` and the short MCCL text
-on the home page. Both were written for this update.
-
-## 8. Check from outside
+## 7. Check from outside
 In a private browser window, signed out:
 - the home page, events, news and gallery all open
 - `/api/membership` shows an error
