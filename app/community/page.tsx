@@ -86,7 +86,7 @@ export default function Community() {
                 <p className="text-gray-600 leading-relaxed">
                   We offer comprehensive catechism classes based on the academic syllabus of the Malankara Catholic
                   Diocese. Children have the opportunity to learn about the Christian faith and teachings of the Bible
-                  through our weekly catechism sessions, conducted either online or in person.
+                  through our weekly catechism sessions.
                 </p>
               </div>
               <div className="relative order-1 lg:order-2">

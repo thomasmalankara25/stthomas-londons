@@ -12,7 +12,7 @@ import { eventsService } from "@/lib/api/events"
 import type { Event } from "@/lib/supabase"
 import { massService } from "@/lib/api/mass"
 import type { MassSettings } from "@/lib/supabase"
-import { formatDateForDisplay } from "@/lib/utils"
+import { formatDateForDisplay, splitEventsByDate } from "@/lib/utils"
 import { motion } from "framer-motion"
 import { AnimatedWrapper } from "@/components/animated-wrapper"
 import { AnimatedSection } from "@/components/animated-section"
@@ -55,7 +55,7 @@ export default function Home() {
       // Get all news articles for the carousel
       setLatestNews(newsData)
       // Get all upcoming events
-      setUpcomingEvents(eventsData)
+      setUpcomingEvents(splitEventsByDate(eventsData).upcoming)
       // Get mass settings
       setMassSettings(massData)
     } catch (error) {
@@ -355,13 +355,13 @@ export default function Home() {
                   icon: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo8-xhPxka6RrqmTOlUGzMa5kzbAgVYNGe.png",
                   title: "MCCL",
                   description:
-                    "Our monthly prayer meetings offer spiritual reflection and fellowship through Rosary, Bible readings, songs, and prayers, followed by light refreshments and community bonding.",
+                    "The Malankara Catholic Children's League brings our children and teens together to grow in prayer, friendship, and their Malankara Catholic identity.",
                 },
                 {
                   icon: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo9-6S7okpqnbAhalrdy5ihLYqXzorEsyV.png",
                   title: "Catechism",
                   description:
-                    "We offer weekly catechism classes, online or in person, following the Malankara Catholic Diocese syllabus, helping children grow in faith and understand the teachings of the Bible.",
+                    "We offer weekly catechism classes, following the Malankara Catholic Diocese syllabus, helping children grow in faith and understand the teachings of the Bible.",
                 },
               ].map((service, index) => (
                 <motion.div

@@ -194,6 +194,7 @@ cp .env.example .env.local
 # Run database setup scripts
 # Execute scripts/create-tables.sql in your Supabase SQL editor
 # Execute scripts/create-mass-table.sql for mass settings
+# Then follow scripts/security/README.md
 
 # Start development server
 pnpm dev
@@ -204,7 +205,6 @@ pnpm dev
 # Supabase
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
 
 # AWS S3
 AWS_ACCESS_KEY_ID=your_aws_access_key
@@ -238,13 +238,15 @@ The website is built with a mobile-first approach using Tailwind CSS:
 - **Component Animations**: Framer Motion-powered interactions
 - **Hover Effects**: Interactive element feedback
 
-## 🔒 Security Features
+## 🔒 Security
 
-- **Authentication**: Secure admin login system
-- **Route Protection**: Protected admin routes
-- **Input Validation**: Form validation and sanitization
-- **CORS Configuration**: Secure cross-origin requests
-- **Environment Variables**: Secure credential management
+- **Sign-in**: administrators use Supabase Auth and must be listed in `admin_users`.
+- **Database rules**: `scripts/security/3-lock.sql` decides what visitors and administrators may do. Any new table needs its own rules there.
+- **Uploads**: `/api/s3/presign` answers administrators only, for pictures up to 15 MB.
+- **Rich text**: always show it through `sanitizeHtml` from `lib/sanitize.ts`.
+- **Secrets**: only in Vercel environment variables, never in code.
+
+Setup steps: [scripts/security/README.md](scripts/security/README.md)
 
 ## 🚀 Deployment
 

@@ -1,9 +1,11 @@
 "use client"
 
+import { sanitizeHtml } from "@/lib/sanitize"
 import type React from "react"
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { useParams } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, Calendar, Clock, MapPin, Users, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -11,7 +13,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { eventsService } from "@/lib/api/events"
 import type { Event } from "@/lib/supabase"
 
-export default function EventRegistration({ params }: { params: { id: string } }) {
+export default function EventRegistration() {
+  const params = useParams<{ id: string }>()
   const [event, setEvent] = useState<Event | null>(null)
   const [formData, setFormData] = useState<Record<string, string | string[]>>({})
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -96,7 +99,9 @@ export default function EventRegistration({ params }: { params: { id: string } }
   }
 
   const formatDate = (dateString: string) => {
-    return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-US", {
+    const date = new Date(`${dateString}T00:00:00`)
+    if (isNaN(date.getTime())) return dateString
+    return date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -203,7 +208,7 @@ export default function EventRegistration({ params }: { params: { id: string } }
                   <CardDescription>
                   <div 
                        className="rich-text-content text-gray-600 leading-relaxed"
-                       dangerouslySetInnerHTML={{ __html: event.description || '' }}
+                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(event.description || '') }}
                      />
                     
                     </CardDescription>

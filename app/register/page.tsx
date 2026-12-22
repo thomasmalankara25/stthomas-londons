@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -19,7 +19,8 @@ import {
 } from "@/components/ui/alert-dialog"
 import { ArrowLeft, Plus, Trash2, CheckCircle2 } from "lucide-react"
 import Link from "next/link"
-import { useToast } from "@/hooks/use-toast"
+import { toast } from "sonner"
+import { massService } from "@/lib/api/mass"
 
 interface MemberData {
   name: string
@@ -29,7 +30,8 @@ interface MemberData {
 }
 
 export default function RegisterPage() {
-  const { toast } = useToast()
+  const [contactEmail, setContactEmail] = useState("")
+  const [leaveEmpty, setLeaveEmpty] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showSuccessDialog, setShowSuccessDialog] = useState(false)
 
@@ -51,6 +53,10 @@ export default function RegisterPage() {
   })
 
   const [additionalMembers, setAdditionalMembers] = useState<MemberData[]>([])
+
+  useEffect(() => {
+    massService.getSettings().then((settings) => setContactEmail(settings?.email ?? ""))
+  }, [])
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
@@ -88,6 +94,7 @@ export default function RegisterPage() {
         spouseDateOfBirth: formData.spouseDateOfBirth || undefined,
         spouseDateOfBaptism: formData.spouseDateOfBaptism || undefined,
         spouseDateOfConfirmation: formData.spouseDateOfConfirmation || undefined,
+        leaveEmpty,
         additionalMembers: additionalMembers.filter((member) => member.name.trim() !== ""),
       }
 
@@ -103,8 +110,6 @@ export default function RegisterPage() {
         const errorData = await response.json()
         throw new Error(errorData.error || "Failed to submit registration")
       }
-
-      const result = await response.json()
 
       // Show success dialog
       setShowSuccessDialog(true)
@@ -129,14 +134,12 @@ export default function RegisterPage() {
       setAdditionalMembers([])
     } catch (error) {
       console.error("Error submitting registration:", error)
-      toast({
-        title: "Registration Failed",
+      toast.error("Registration failed", {
         description:
           error instanceof Error
             ? error.message
             : "An error occurred while submitting your registration. Please try again.",
-        variant: "destructive",
-        duration: 5000,
+        duration: 8000,
       })
     } finally {
       setIsSubmitting(false)
@@ -161,7 +164,7 @@ export default function RegisterPage() {
             <div className="mt-4 space-y-2">
               <h2 className="text-xl text-[#d4af37]">ST. THOMAS MALANKARA CATHOLIC CHURCH, LONDON ON</h2>
               <p className="text-sm">Address: 1669 Richmond St Dorchester ON</p>
-              <p className="text-sm">Contact: 226-347-4903 | jobin.thomas@MCCNA.org</p>
+              <p className="text-sm">Contact: 226-347-4903{contactEmail && ` | ${contactEmail}`}</p>
             </div>
           </CardHeader>
 
@@ -471,6 +474,14 @@ export default function RegisterPage() {
                 ))}
               </div>
 
+              <p className="text-center text-sm text-gray-600">
+                We use these details only for parish records and to contact your family. Read our{" "}
+                <Link href="/privacy" className="underline text-[#8B6F47]">
+                  privacy notice
+                </Link>
+                .
+              </p>
+
               <div className="flex justify-center pt-6">
                 <Button
                   type="submit"
@@ -479,6 +490,21 @@ export default function RegisterPage() {
                 >
                   {isSubmitting ? "Submitting..." : "Submit Registration"}
                 </Button>
+              </div>
+
+              {/* Hidden from people. Only automated spam fills it in. */}
+              <div className="absolute -left-[9999px]" aria-hidden="true">
+                <label htmlFor="leave-empty">Leave this empty</label>
+                <input
+                  id="leave-empty"
+                  name="leave-empty"
+                  data-1p-ignore
+                  data-lpignore="true"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={leaveEmpty}
+                  onChange={(e) => setLeaveEmpty(e.target.value)}
+                />
               </div>
             </form>
           </CardContent>

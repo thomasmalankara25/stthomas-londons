@@ -1,11 +1,13 @@
 "use client"
 
+import { csvCell, parseLocalDate } from "@/lib/utils"
 import { useState, useEffect } from "react"
 import { Calendar, Phone, Users, Eye, Check, X, User, MapPin, Clock, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { AdminAuthGuard } from "@/components/admin-auth-guard"
+import { authService } from "@/lib/auth"
 import { membershipService } from "@/lib/api/membership"
 import type { MembershipRegistration } from "@/lib/supabase"
 
@@ -37,7 +39,7 @@ export default function MembershipRegistrationsPage() {
   const updateRegistrationStatus = async (id: number, status: "pending" | "approved" | "rejected") => {
     try {
       setIsUpdating(true)
-      await membershipService.updateStatus(id, status, 1, `${status} by admin`)
+      await membershipService.updateStatus(id, status, `${status} by ${authService.getCurrentUser()?.email ?? "admin"}`)
       setRegistrations((prev) => prev.map((reg) => (reg.id === id ? { ...reg, registration_status: status } : reg)))
       if (selectedRegistration?.id === id) {
         setSelectedRegistration((prev) => (prev ? { ...prev, registration_status: status } : null))
@@ -64,7 +66,7 @@ export default function MembershipRegistrationsPage() {
 
   const formatDate = (dateString: string | null | undefined) => {
     if (!dateString) return "Not provided"
-    return new Date(dateString).toLocaleDateString("en-US", {
+    return parseLocalDate(dateString).toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -135,14 +137,7 @@ export default function MembershipRegistrationsPage() {
         additionalMembersDetails,
         getFamilySize(reg),
         reg.notes || "N/A"
-      ].map(field => {
-        // Escape fields containing commas, quotes, or newlines
-        const stringField = String(field)
-        if (stringField.includes(',') || stringField.includes('"') || stringField.includes('\n')) {
-          return `"${stringField.replace(/"/g, '""')}"`
-        }
-        return stringField
-      })
+      ].map(csvCell)
     })
 
     // Combine headers and rows

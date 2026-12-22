@@ -1,101 +1,71 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
+import { randomUUID } from "node:crypto"
+import { type NextRequest, NextResponse } from "next/server"
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3"
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
+import { isAdminRequest } from "@/lib/require-admin"
 
-// Initialize S3 client with fallback credentials and region
-const REGION = process.env.AWS_REGION || 'us-east-2'
-const ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID || 'AKIA3GFGRLXXPITTXL27'
-const SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY || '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'
+const REGION = process.env.AWS_REGION || "us-east-2"
+const BUCKET_NAME = process.env.AWS_S3_BUCKET_NAME || "thomasbucket26"
+const EXPIRES_IN = 300
+const MAX_BYTES = 15 * 1024 * 1024
 
-const s3Client = new S3Client({
-  region: REGION,
-  credentials: {
-    accessKeyId: ACCESS_KEY_ID,
-    secretAccessKey: SECRET_ACCESS_KEY,
-  },
-})
-
-const BUCKET_NAME = process.env.AWS_S3_BUCKET_NAME || 'thomasbucket26'
+// SVG is left out on purpose: it can carry scripts.
+const EXTENSIONS: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+  "image/avif": "avif",
+}
 
 export async function POST(request: NextRequest) {
   try {
-    if (request.method !== 'POST') {
-      return NextResponse.json(
-        { error: 'Method not allowed. Use POST.' },
-        { status: 405 }
-      )
+    if (!(await isAdminRequest(request))) {
+      return NextResponse.json({ error: "Please sign in as an administrator" }, { status: 401 })
     }
 
-    if (!REGION) {
-      return NextResponse.json(
-        { error: 'AWS region is not configured' },
-        { status: 500 }
-      )
+    const body = await request.json().catch(() => null)
+    const contentType = body?.contentType
+    const size = body?.size
+
+    if (typeof contentType !== "string" || !Object.hasOwn(EXTENSIONS, contentType)) {
+      return NextResponse.json({ error: "Please choose a JPG, PNG, WebP, GIF or AVIF picture" }, { status: 400 })
+    }
+    if (!Number.isInteger(size) || size <= 0 || size > MAX_BYTES) {
+      return NextResponse.json({ error: "Pictures can be up to 15 MB" }, { status: 400 })
     }
 
-    if (!BUCKET_NAME) {
-      return NextResponse.json(
-        { error: 'S3 bucket configuration is missing' },
-        { status: 500 }
-      )
+    // Set these in Vercel > Settings > Environment Variables. Never write them in code.
+    const accessKeyId = process.env.AWS_ACCESS_KEY_ID
+    const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY
+    if (!accessKeyId || !secretAccessKey) {
+      console.error("AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY is not set")
+      return NextResponse.json({ error: "Picture uploads are not set up yet" }, { status: 503 })
     }
 
-    if (!ACCESS_KEY_ID || !SECRET_ACCESS_KEY) {
-      return NextResponse.json(
-        { error: 'AWS credentials are not configured' },
-        { status: 500 }
-      )
-    }
-
-    let body: { filename: string; contentType: string }
-    try {
-      body = await request.json()
-    } catch {
-      return NextResponse.json(
-        { error: 'Invalid JSON in request body' },
-        { status: 400 }
-      )
-    }
-
-    if (!body.filename || !body.contentType) {
-      return NextResponse.json(
-        { 
-          error: 'Missing required fields',
-          required: ['filename', 'contentType'],
-        },
-        { status: 400 }
-      )
-    }
-
-    const sanitizedFilename = body.filename.replace(/[^a-zA-Z0-9.-]/g, '_')
-    const timestamp = Date.now()
-    const objectKey = `uploads/${timestamp}-${sanitizedFilename}`
-
-    const putObjectCommand = new PutObjectCommand({
-      Bucket: BUCKET_NAME,
-      Key: objectKey,
-      ContentType: body.contentType,
-      ACL: 'public-read',
-    })
-
-    const presignedUrl = await getSignedUrl(s3Client, putObjectCommand, {
-      expiresIn: 900,
-    })
-
-    return NextResponse.json({
-      success: true,
-      presignedUrl,
-      objectKey,
-      expiresIn: 900,
-      bucket: BUCKET_NAME,
+    const client = new S3Client({
       region: REGION,
+      credentials: { accessKeyId, secretAccessKey },
+      requestChecksumCalculation: "WHEN_REQUIRED",
     })
 
-  } catch (error) {
-    console.error('Error generating presigned URL:', error)
-    return NextResponse.json(
-      { error: 'Failed to generate presigned URL' },
-      { status: 500 }
+    const objectKey = `uploads/${Date.now()}-${randomUUID()}.${EXTENSIONS[contentType]}`
+    const presignedUrl = await getSignedUrl(
+      client,
+      new PutObjectCommand({
+        Bucket: BUCKET_NAME,
+        Key: objectKey,
+        ContentType: contentType,
+        ContentLength: size,
+        ACL: "public-read",
+      }),
+      // Signing these means S3 refuses any other type or size.
+      { expiresIn: EXPIRES_IN, signableHeaders: new Set(["host", "content-type", "content-length"]) },
     )
+
+    return NextResponse.json({ success: true, presignedUrl, objectKey, expiresIn: EXPIRES_IN })
+  } catch (error) {
+    console.error("Error generating presigned URL:", error)
+    return NextResponse.json({ error: "Failed to prepare the upload" }, { status: 500 })
   }
 }

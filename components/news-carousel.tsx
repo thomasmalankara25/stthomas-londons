@@ -1,5 +1,6 @@
 "use client"
 
+import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
@@ -179,7 +180,7 @@ export function NewsCarousel() {
                         <p className="text-gray-600 text-sm line-clamp-3 leading-relaxed">
                           <span 
                             className="rich-text-content"
-                            dangerouslySetInnerHTML={{ __html: article.description || '' }}
+                            dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.description || '') }}
                           />
                         </p>
                         <Link href={`/news/${article.id}`}>

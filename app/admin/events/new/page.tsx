@@ -1,5 +1,6 @@
 "use client"
 
+import { sanitizeHtml } from "@/lib/sanitize"
 import type React from "react"
 
 import { useState } from "react"
@@ -113,6 +114,12 @@ export default function AddEvent() {
 
   const handleSubmit = async (e: React.FormEvent, status: "draft" | "upcoming") => {
     e.preventDefault()
+
+    if (status === "upcoming" && !/^\d{4}-\d{2}-\d{2}$/.test(formData.date || "")) {
+      alert("Please choose a date before publishing this event.")
+      return
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -850,7 +857,7 @@ export default function AddEvent() {
                     <div className="text-xs text-gray-600 line-clamp-3">
                     <div 
                        className="rich-text-content text-gray-600 leading-relaxed"
-                       dangerouslySetInnerHTML={{ __html: formData.description || "Event description will appear here..." }}
+                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(formData.description || "Event description will appear here...") }}
                      />
                      
                     </div>

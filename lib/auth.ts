@@ -6,81 +6,83 @@ export interface LoginCredentials {
 }
 
 export interface AuthUser {
-  id: number
+  id: string
   username: string
   email: string
 }
 
+/**
+ * Admin sign-in through Supabase Auth. Passwords are checked by Supabase and
+ * never reach this code's database tables. Being signed in is not enough: the
+ * account must also be listed in admin_users, and the database checks that again
+ * on every read and write.
+ */
 class AuthService {
   private currentUser: AuthUser | null = null
 
-  async login(credentials: LoginCredentials): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
-    try {
-      const { data, error } = await supabase
-        .from("users")
-        .select("id, username, email, password")
-        .eq("email", credentials.email)
-        .single()
-
-      if (error || !data) {
-        return { success: false, error: "Invalid email or password" }
-      }
-
-      // Simple password comparison (in production, use proper hashing)
-      if (data.password !== credentials.password) {
-        return { success: false, error: "Invalid email or password" }
-      }
-
-      const user: AuthUser = {
-        id: data.id,
-        username: data.username,
-        email: data.email,
-      }
-
-      this.currentUser = user
-
-      // Store in localStorage for persistence
-      if (typeof window !== "undefined") {
-        localStorage.setItem("church_admin_user", JSON.stringify(user))
-      }
-
-      return { success: true, user }
-    } catch (error) {
-      console.error("Login error:", error)
-      return { success: false, error: "An error occurred during login" }
+  constructor() {
+    if (typeof window !== "undefined") {
+      // Left over from the old login.
+      localStorage.removeItem("church_admin_user")
+      supabase.auth.onAuthStateChange((event) => {
+        if (event === "SIGNED_OUT") this.currentUser = null
+      })
     }
+  }
+
+  async login(credentials: LoginCredentials): Promise<{ success: boolean; user?: AuthUser; error?: string }> {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: credentials.email.trim(),
+      password: credentials.password,
+    })
+
+    if (error) {
+      const tooMany = error.status === 429
+      const badLogin = error.status === 400
+      return {
+        success: false,
+        error: tooMany
+          ? "Too many attempts. Please wait a few minutes and try again."
+          : badLogin
+            ? "Invalid email or password"
+            : "Sign-in is not available right now. Please try again.",
+      }
+    }
+
+    const user = await this.verify()
+    if (!user) {
+      await this.logout()
+      return { success: false, error: "This account does not have admin access" }
+    }
+    return { success: true, user }
+  }
+
+  /** Asks the server whether the visitor is a signed-in admin. */
+  async verify(): Promise<AuthUser | null> {
+    const { data, error } = await supabase.auth.getUser()
+    if (error || !data.user?.email) return (this.currentUser = null)
+
+    const { data: isAdmin, error: adminError } = await supabase.rpc("is_admin")
+    if (adminError || isAdmin !== true) return (this.currentUser = null)
+
+    const email = data.user.email
+    const name = data.user.user_metadata?.name
+    this.currentUser = {
+      id: data.user.id,
+      email,
+      username: typeof name === "string" && name ? name : email.split("@")[0],
+    }
+    return this.currentUser
   }
 
   async logout(): Promise<void> {
     this.currentUser = null
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("church_admin_user")
-    }
+    await supabase.auth.signOut({ scope: "local" })
   }
 
+  /** Available once AdminAuthGuard has verified the visitor. */
   getCurrentUser(): AuthUser | null {
-    if (this.currentUser) {
-      return this.currentUser
-    }
-
-    // Try to get from localStorage
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("church_admin_user")
-      if (stored) {
-        try {
-          this.currentUser = JSON.parse(stored)
-          return this.currentUser
-        } catch {
-          localStorage.removeItem("church_admin_user")
-        }
-      }
-    }
-
-    return null
-  }
-
-  isAuthenticated(): boolean {
-    return this.getCurrentUser() !== null
+    return this.currentUser
   }
 }
 

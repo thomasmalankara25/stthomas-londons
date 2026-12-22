@@ -38,24 +38,7 @@ CREATE POLICY "Allow public read access to albums" ON albums
 CREATE POLICY "Allow public read access to album_images" ON album_images
   FOR SELECT USING (true);
 
--- Create policies for admin access (you may need to adjust these based on your auth setup)
-CREATE POLICY "Allow admin insert on albums" ON albums
-  FOR INSERT WITH CHECK (true);
-
-CREATE POLICY "Allow admin update on albums" ON albums
-  FOR UPDATE USING (true);
-
-CREATE POLICY "Allow admin delete on albums" ON albums
-  FOR DELETE USING (true);
-
-CREATE POLICY "Allow admin insert on album_images" ON album_images
-  FOR INSERT WITH CHECK (true);
-
-CREATE POLICY "Allow admin update on album_images" ON album_images
-  FOR UPDATE USING (true);
-
-CREATE POLICY "Allow admin delete on album_images" ON album_images
-  FOR DELETE USING (true);
+-- Administrator rights are added by scripts/security/3-lock.sql.
 
 -- Function to update image_count when album_images change
 CREATE OR REPLACE FUNCTION update_album_image_count()

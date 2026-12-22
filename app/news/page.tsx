@@ -1,5 +1,6 @@
 "use client"
 
+import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -229,7 +230,7 @@ export default function NewsPage() {
                           <p className="mb-4 text-sm leading-relaxed text-gray-600 line-clamp-3">
                             <span 
                               className="rich-text-content"
-                              dangerouslySetInnerHTML={{ __html: article.description || '' }}
+                              dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.description || '') }}
                             />
                           </p>
 

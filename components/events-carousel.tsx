@@ -1,5 +1,6 @@
 "use client"
 
+import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -32,7 +33,9 @@ export function EventsCarousel({ events }: EventsCarouselProps) {
   }, [])
 
   const formatEventDate = (dateString: string) => {
-    return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-US", {
+    const date = new Date(`${dateString}T00:00:00`)
+    if (isNaN(date.getTime())) return dateString
+    return date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -121,7 +124,7 @@ export function EventsCarousel({ events }: EventsCarouselProps) {
                   <h3 className="text-xl font-semibold mb-2 text-gray-800 line-clamp-2">{event.title}</h3>
                   <div 
                     className="text-gray-600 text-sm mb-4 line-clamp-3 rich-text-content"
-                    dangerouslySetInnerHTML={{ __html: event.description || '' }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(event.description || '') }}
                   />
 
                 

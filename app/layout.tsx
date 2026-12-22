@@ -1,39 +1,37 @@
-"use client"
-
 import type React from "react"
-import { usePathname } from "next/navigation"
+import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/footer"
-import { ScrollToTop } from "@/components/scroll-to-top"
-import { ThemeProvider } from "@/components/theme-provider"
+import { SiteShell } from "@/components/site-shell"
+import { SITE_NAME, SITE_URL } from "@/lib/site"
 
 const inter = Inter({ subsets: ["latin"] })
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  const pathname = usePathname()
-  const isAdminRoute = pathname?.startsWith("/admin")
+const description =
+  "Syro-Malankara Catholic parish serving London and Dorchester, Ontario. Holy Qurbono times, events, catechism and parish life at 1669 Richmond St, Dorchester."
 
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME}, London, Ontario`, template: `%s | ${SITE_NAME}` },
+  description,
+  icons: { icon: "/images/malankara-logo.png", apple: "/images/malankara-logo.png" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME}, London, Ontario`,
+    description,
+    locale: "en_CA",
+    images: ["/images/malankara-logo.png"],
+  },
+}
+
+export const viewport: Viewport = { themeColor: "#A67C52" }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="icon" href="/images/malankara-logo.png" type="image/png" />
-        <link rel="shortcut icon" href="/images/malankara-logo.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/images/malankara-logo.png" />
-        <meta name="theme-color" content="#A67C52" />
-      </head>
       <body className={inter.className}>
-        <ScrollToTop />
-        <div className="min-h-screen flex flex-col">
-          {!isAdminRoute && <Navigation />}
-          <main className="flex-1">{children}</main>
-          {!isAdminRoute && <Footer />}
-        </div>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   )

@@ -34,7 +34,6 @@ export function cn(...inputs: ClassValue[]) {
 // }
 export function formatDateToLocal(dateString: string): string {
   if (!dateString) return ''
-console.log(dateString)
   try {
     // Force parsing in local timezone
     const date = new Date(`${dateString}T00:00:00`)
@@ -61,7 +60,7 @@ export function formatDateForDisplay(dateString: string): string {
   if (!dateString) return ''
   
   try {
-    const date = new Date(dateString)
+    const date = parseLocalDate(dateString)
     
     if (isNaN(date.getTime())) {
       return dateString
@@ -123,4 +122,46 @@ export function normalizeDateForDatabase(dateString: string): string {
     console.error('Error normalizing date:', error)
     return dateString
   }
+}
+/** Today in the parish's time zone, as YYYY-MM-DD. */
+export function parishToday(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Toronto",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now)
+}
+
+/**
+ * Splits events into those still to come (soonest first) and the rest (newest
+ * first). An event without a usable date is never called upcoming.
+ */
+export function splitEventsByDate<T extends { date?: string; event_date?: string }>(
+  events: T[],
+  today: string = parishToday(),
+): { upcoming: T[]; past: T[] } {
+  const day = (event: T) => {
+    const value = (event.event_date || event.date || "").slice(0, 10)
+    return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : ""
+  }
+  return {
+    upcoming: events.filter((e) => day(e) >= today).sort((a, b) => day(a).localeCompare(day(b))),
+    past: events.filter((e) => day(e) < today).sort((a, b) => day(b).localeCompare(day(a))),
+  }
+}
+
+/** JavaScript reads a bare YYYY-MM-DD as UTC, which shows the day before in Ontario. */
+export function parseLocalDate(value: string): Date {
+  return new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00` : value)
+}
+
+/**
+ * One CSV cell. A leading = + - or @ would run as a formula in Excel, and these
+ * values come from public forms, so such text is marked as plain text.
+ */
+export function csvCell(value: unknown): string {
+  const raw = Array.isArray(value) ? value.join("; ") : String(value ?? "")
+  const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw
+  return `"${safe.replace(/"/g, '""')}"`
 }

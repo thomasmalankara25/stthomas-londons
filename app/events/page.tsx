@@ -1,5 +1,6 @@
 "use client"
 
+import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { MobileMenu } from "@/components/mobile-menu"
 import { eventsService } from "@/lib/api/events"
 import type { Event } from "@/lib/supabase"
-import { formatDateForDisplay } from "@/lib/utils"
+import { formatDateForDisplay, splitEventsByDate } from "@/lib/utils"
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([])
@@ -35,6 +36,73 @@ export default function EventsPage() {
   const formatDate = (dateString: string) => {
     return formatDateForDisplay(dateString)
   }
+
+  const { upcoming, past } = splitEventsByDate(events)
+
+  const renderCard = (event: Event) => (
+                  <div
+                    key={event.id}
+                    className="overflow-hidden rounded-[20px] border border-gray-100 bg-white shadow-lg transition-shadow duration-300 hover:shadow-xl"
+                  >
+                    <div className="relative h-48">
+                      <Image
+                        src={event.image_url || "/placeholder.svg?height=200&width=400"}
+                        alt={event.title}
+                        fill
+                        className="object-cover"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-[#A67C52] px-3 py-1 text-xs font-medium text-white">
+                        {event.category}
+                      </span>
+                    </div>
+
+                    <div className="p-6">
+                      <h3 className="mb-3 text-xl font-semibold text-gray-800">{event.title}</h3>
+
+                      <div className="mb-4 space-y-2 text-gray-600">
+                      {event.date && (
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-4 w-4 text-[#A67C52]" />
+                          <span className="text-sm">{formatDate(event.date || event.event_date)}</span>
+                        </div>
+                      )}
+                      {event.time && (
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-4 w-4 text-[#A67C52]" />
+                          <span className="text-sm">{event.time}</span>
+                        </div>
+                      )}
+                      {event.location && (
+                        <div className="flex items-center gap-2">
+                          <MapPin className="h-4 w-4 text-[#A67C52]" />
+                          <span className="text-sm">{event.location}</span>
+                        </div>
+                      )}
+                      {event.attendees && (
+                        <div className="flex items-center gap-2">
+                          <Users className="h-4 w-4 text-[#A67C52]" />
+                          <span className="text-sm">{event.attendees}</span>
+                        </div>
+                      )}
+                      </div>
+
+                      <div className="mb-4 text-sm leading-relaxed line-clamp-4 text-gray-600">
+                        <div 
+                          className="rich-text-content"
+                          dangerouslySetInnerHTML={{ __html: sanitizeHtml(event.description || '') }}
+                        />
+                      </div>
+
+                     
+                         <Link href={`/events/${event.id}`}>
+                          <Button className="w-full rounded-sm bg-[#A67C52] py-2 text-sm font-medium tracking-wide text-white hover:bg-[#8B6F47]">
+                            KNOW MORE
+                          </Button>
+                        </Link>
+                     
+                    </div>
+                  </div>
+  )
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f4ef]">
@@ -101,81 +169,29 @@ export default function EventsPage() {
                   Try Again
                 </Button>
               </div>
-            ) : events.length === 0 ? (
+            ) : upcoming.length === 0 ? (
               <div className="text-center py-12">
                 <p className="text-gray-500 text-lg mb-4">No upcoming events at the moment.</p>
                 <p className="text-gray-400">Check back soon for new events!</p>
               </div>
             ) : (
               <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {events.map((event) => (
-                  <div
-                    key={event.id}
-                    className="overflow-hidden rounded-[20px] border border-gray-100 bg-white shadow-lg transition-shadow duration-300 hover:shadow-xl"
-                  >
-                    <div className="relative h-48">
-                      <Image
-                        src={event.image_url || "/placeholder.svg?height=200&width=400"}
-                        alt={event.title}
-                        fill
-                        className="object-cover"
-                      />
-                      <span className="absolute left-4 top-4 rounded-full bg-[#A67C52] px-3 py-1 text-xs font-medium text-white">
-                        {event.category}
-                      </span>
-                    </div>
-
-                    <div className="p-6">
-                      <h3 className="mb-3 text-xl font-semibold text-gray-800">{event.title}</h3>
-
-                      <div className="mb-4 space-y-2 text-gray-600">
-                      {event.date && (
-                        <div className="flex items-center gap-2">
-                          <Calendar className="h-4 w-4 text-[#A67C52]" />
-                          <span className="text-sm">{(event.date || event.event_date)}</span>
-                        </div>
-                      )}
-                      {event.time && (
-                        <div className="flex items-center gap-2">
-                          <Clock className="h-4 w-4 text-[#A67C52]" />
-                          <span className="text-sm">{event.time}</span>
-                        </div>
-                      )}
-                      {event.location && (
-                        <div className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4 text-[#A67C52]" />
-                          <span className="text-sm">{event.location}</span>
-                        </div>
-                      )}
-                      {event.attendees && (
-                        <div className="flex items-center gap-2">
-                          <Users className="h-4 w-4 text-[#A67C52]" />
-                          <span className="text-sm">{event.attendees}</span>
-                        </div>
-                      )}
-                      </div>
-
-                      <p className="mb-4 text-sm leading-relaxed line-clamp-4 text-gray-600">
-                        <span 
-                          className="rich-text-content"
-                          dangerouslySetInnerHTML={{ __html: event.description || '' }}
-                        />
-                      </p>
-
-                     
-                         <Link href={`/events/${event.id}`}>
-                          <Button className="w-full rounded-sm bg-[#A67C52] py-2 text-sm font-medium tracking-wide text-white hover:bg-[#8B6F47]">
-                            KNOW MORE
-                          </Button>
-                        </Link>
-                     
-                    </div>
-                  </div>
-                ))}
+                {upcoming.map(renderCard)}
               </div>
             )}
           </div>
         </section>
+
+        {!isLoading && !error && past.length > 0 && (
+          <section className="bg-[#f8f4ef] py-16">
+            <div className="container mx-auto px-4 md:px-8">
+              <h2 className="mb-12 text-center text-3xl font-bold leading-tight text-gray-800 md:text-4xl">
+                Past events and notices
+              </h2>
+              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">{past.map(renderCard)}</div>
+            </div>
+          </section>
+        )}
 
         {/* CTA */}
         <section className="py-16 bg-gray-900 text-center relative overflow-hidden">

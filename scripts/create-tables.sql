@@ -57,8 +57,4 @@ CREATE INDEX IF NOT EXISTS idx_events_category ON events(category);
 CREATE INDEX IF NOT EXISTS idx_events_date ON events(date);
 CREATE INDEX IF NOT EXISTS idx_event_registrations_event_id ON event_registrations(event_id);
 
--- Insert a default admin user (password: admin123)
--- Note: In production, you should hash passwords properly
-INSERT INTO users (username, email, password) 
-VALUES ('admin', 'admin@church.com', 'admin123')
-ON CONFLICT (username) DO NOTHING;
+-- Administrators are not created here. See scripts/security/README.md.

@@ -1,5 +1,6 @@
 "use client"
 
+import { parseLocalDate } from "@/lib/utils"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -68,7 +69,7 @@ export default function GalleryPage() {
   }
 
   const formatDate = (value: string) => {
-    const d = new Date(value + "T00:00:00")
+    const d = parseLocalDate(value)
     return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
   }
 

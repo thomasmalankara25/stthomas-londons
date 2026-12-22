@@ -10,7 +10,7 @@ Create a `.env.local` file in your project root with the following variables:
 # AWS S3 Configuration
 AWS_ACCESS_KEY_ID=your_aws_access_key_here
 AWS_SECRET_ACCESS_KEY=your_aws_secret_key_here
-AWS_REGION=us-east-1
+AWS_REGION=us-east-2
 AWS_S3_BUCKET_NAME=thomasbucket26
 ```
 

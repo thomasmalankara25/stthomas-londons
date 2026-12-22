@@ -1,5 +1,7 @@
 "use client"
 
+import { parseLocalDate } from "@/lib/utils"
+import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -27,8 +29,8 @@ export default function AdminPanel() {
   // Mass settings state
   const [massSettings, setMassSettings] = useState<MassSettings>({
     church_name: "St. Thomas Malankara Catholic Church",
-    email: "jobin.thomas@MCCNA.org",
-    mass_time: "04:00 PM EST",
+    email: "",
+    mass_time: "",
     address: "1669 Richmond St, Dorchester, ON N0L 1G4"
   })
   const [isSavingSettings, setIsSavingSettings] = useState(false)
@@ -139,7 +141,7 @@ export default function AdminPanel() {
   }
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+    return parseLocalDate(dateString).toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -481,7 +483,7 @@ export default function AdminPanel() {
                                     <p className="font-medium text-gray-800">{item.title}</p>
                                     <div 
                                       className="text-sm text-gray-500 line-clamp-1 rich-text-content"
-                                      dangerouslySetInnerHTML={{ __html: item.description || '' }}
+                                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.description || '') }}
                                     />
                                   </div>
                                 </div>
@@ -573,7 +575,7 @@ export default function AdminPanel() {
                                   <p className="font-medium text-gray-800">{item.title}</p>
                                   <div 
                                     className="text-sm text-gray-500 line-clamp-1 rich-text-content"
-                                    dangerouslySetInnerHTML={{ __html: item.description || '' }}
+                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.description || '') }}
                                   />
                                 </div>
                               </td>
