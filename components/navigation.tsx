@@ -59,7 +59,7 @@ export function Navigation() {
       initial="hidden"
       animate="visible"
     >
-      <div className="container mx-auto px-4 md:px-8 py-3 sm:py-2.5 flex justify-between items-center">
+      <div className="container mx-auto px-4 md:px-8 py-2.5 flex justify-between items-center">
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -71,12 +71,11 @@ export function Navigation() {
               <SiteLogos
                 both={pathname === "/"}
                 className="gap-1.5 min-[360px]:gap-2"
-                parishClassName="h-10 w-10 min-[360px]:h-12 min-[360px]:w-12 sm:h-14 sm:w-14"
-                malankaraClassName="h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 sm:h-10 sm:w-10"
+                size="h-9 w-9 min-[360px]:h-[52px] min-[360px]:w-[52px] min-[390px]:h-14 min-[390px]:w-14 sm:h-[72px] sm:w-[72px] xl:h-20 xl:w-20"
               />
               <div className="flex flex-col">
                 <motion.div
-                  className="whitespace-nowrap text-sm min-[360px]:text-base min-[400px]:text-lg font-bold text-[#8B6F47] tracking-wider group-hover:text-[#A67C52] transition-colors duration-200"
+                  className="whitespace-nowrap text-sm min-[390px]:text-base sm:text-lg xl:text-xl font-bold text-[#8B6F47] tracking-wider group-hover:text-[#A67C52] transition-colors duration-200"
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.3 }}

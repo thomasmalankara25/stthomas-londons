@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[2fr_1fr_1fr]">
           {/* Church Info */}
           <div className="space-y-4">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <img
                 src="/images/church-logo.webp"
                 alt="St. Thomas Malankara Catholic Parish, London"
@@ -22,7 +22,7 @@ export function Footer() {
               />
               <div className="flex items-center gap-3">
                 {isHome && (
-                  <img src="/images/malankara-logo.png" alt="Malankara Logo" className="h-12 w-12 rounded-full" />
+                  <img src="/images/malankara-logo.png" alt="Malankara Logo" className="h-24 w-24 shrink-0 rounded-full object-contain" />
                 )}
                 <div>
                   <h3 className="text-lg font-semibold">St. Thomas Malankara</h3>

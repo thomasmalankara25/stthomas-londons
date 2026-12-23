@@ -172,9 +172,9 @@ export default function AdminPanel() {
           <div className="container mx-auto px-4 md:px-6 py-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-3">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
               <Link href="/" className="flex items-center gap-3">
-                <SiteLogos both parishClassName="h-10 w-10" malankaraClassName="h-8 w-8" />
+                <SiteLogos both size="h-14 w-14 sm:h-16 sm:w-16" />
                 <div className="flex flex-col">
-                  <div className="text-sm font-bold text-[#8B6F47] tracking-wider">St. Thomas Malankara</div>
+                  <div className="text-sm font-bold text-[#8B6F47] tracking-wider sm:text-base">St. Thomas Malankara</div>
                   <div className="text-xs text-[#8B6F47] tracking-[0.2em] font-medium">ADMIN PANEL</div>
                 </div>
               </Link>

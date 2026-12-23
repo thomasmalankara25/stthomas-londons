@@ -184,7 +184,7 @@ export default function MembershipRegistrationsPage() {
           <div className="container mx-auto px-4 md:px-6 py-4">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
               <div className="flex items-center gap-4">
-                <SiteLogos both parishClassName="h-12 w-12" malankaraClassName="h-9 w-9" />
+                <SiteLogos both size="h-14 w-14 sm:h-16 sm:w-16" />
                 <div>
                 <h1 className="text-2xl font-bold text-gray-800">Membership Registrations</h1>
                 <p className="text-gray-600">Manage church membership applications</p>
