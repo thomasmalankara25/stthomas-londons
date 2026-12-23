@@ -1,6 +1,6 @@
 "use client"
 
-import { parseLocalDate } from "@/lib/utils"
+import { formatEventDates, splitEventsByDate, splitNewsByDate, parseLocalDate } from "@/lib/utils"
 import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import { toast } from "sonner"
@@ -140,6 +140,10 @@ export default function AdminPanel() {
       setChanging("")
     }
   }
+
+  // Published items whose day has passed; the website moves these to their own sections.
+  const earlierNews = new Set(splitNewsByDate(news).earlier.map((n) => n.id))
+  const pastEvents = new Set(splitEventsByDate(events).past.map((e) => e.id))
 
   const handleLogout = async () => {
     await authService.logout()
@@ -313,7 +317,7 @@ export default function AdminPanel() {
                   <CardContent>
                     <div className="text-2xl font-bold">{events.length}</div>
                     <p className="text-xs text-muted-foreground">
-                      {events.filter((e) => e.status === "upcoming").length} upcoming
+                      {events.filter((e) => e.status === "upcoming" && !pastEvents.has(e.id)).length} upcoming
                     </p>
                   </CardContent>
                 </Card>
@@ -532,7 +536,12 @@ export default function AdminPanel() {
                               </td>
                               <td className="p-4 text-gray-600">{item.author}</td>
                               <td className="p-4 text-gray-600">{formatDate(item.created_at)}</td>
-                              <td className="p-4">{getStatusBadge(item.status)}</td>
+                              <td className="p-4">
+                                {getStatusBadge(item.status)}
+                                {item.status === "published" && earlierNews.has(item.id) && (
+                                  <p className="mt-1 text-xs text-gray-500">In Earlier News</p>
+                                )}
+                              </td>
                               <td className="p-4">
                                 <div className="flex items-center gap-2">
                                   {item.status === "published" && (
@@ -640,7 +649,7 @@ export default function AdminPanel() {
                                 <div className="flex items-center gap-2 text-gray-600">
                                   <Calendar className="w-4 h-4" />
                                   <div>
-                                    <p className="text-sm font-medium">{item.date}</p>
+                                    <p className="text-sm font-medium">{formatEventDates(item, { month: "short" })}</p>
                                     <p className="text-xs text-gray-500">{item.time}</p>
                                   </div>
                                 </div>
@@ -654,7 +663,12 @@ export default function AdminPanel() {
                               <td className="p-4">
                                 <Badge variant="outline">{item.category}</Badge>
                               </td>
-                              <td className="p-4">{getStatusBadge(item.status)}</td>
+                              <td className="p-4">
+                                {getStatusBadge(item.status)}
+                                {item.status === "upcoming" && pastEvents.has(item.id) && (
+                                  <p className="mt-1 text-xs text-gray-500">In Past Events</p>
+                                )}
+                              </td>
                               <td className="p-4">
                                 <div className="flex items-center gap-2">
                                   {item.status === "upcoming" && (

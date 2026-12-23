@@ -66,3 +66,7 @@ website keeps working if it has not been run yet: Home simply shows no highlight
 Run `6-hide.sql` once, before the update goes live. It allows the status `hidden`. Visitors
 cannot read hidden items, not even by link, because the rules in `3-lock.sql` only show
 published ones.
+
+## Event end dates and earlier news (December 2026)
+Run `7-dates.sql` once, before the update goes live. It adds two empty columns:
+`events.end_date` (last day of an event) and `news.show_until`.

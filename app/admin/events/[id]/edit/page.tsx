@@ -66,7 +66,8 @@ export default function EditEvent() {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
-    date: new Date(),
+    date: "",
+    end_date: "",
     time: "",
     location: "",
     category: "",
@@ -95,12 +96,12 @@ export default function EditEvent() {
     try {
       setIsLoading(true)
       const eventData = await eventsService.getById(Number.parseInt(params.id))
-      console.log(eventData.date)
       if (eventData) {
         setFormData({
           title: eventData.title,
           description: eventData.description,
           date: eventData.date,
+          end_date: eventData.end_date || "",
           time: eventData.time,
           location: eventData.location,
           category: eventData.category,
@@ -204,6 +205,11 @@ export default function EditEvent() {
       return
     }
 
+    if (formData.end_date && formData.end_date < String(formData.date)) {
+      alert("The last day is before the first day. Please check the dates.")
+      return
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -229,6 +235,7 @@ export default function EditEvent() {
       const finalData = {
         id: Number.parseInt(params.id),
         ...formData,
+        end_date: formData.end_date || null,
         image_url: imageUrl,
         status,
         registration_form: hasRegistrationForm && !useExternalLink
@@ -343,17 +350,37 @@ export default function EditEvent() {
                     />
                   </div>
 
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid md:grid-cols-3 gap-4">
                     <div>
-                      <label className="text-sm font-medium text-gray-700 mb-2 block">Date *</label>
+                      <label className="text-sm font-medium text-gray-700 mb-2 block" htmlFor="event-date">Date *</label>
                       <input
                         type="date"
+                        id="event-date"
                         name="date"
                         value={formData.date}
                         onChange={handleInputChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
                         required
                       />
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-700 mb-2 block" htmlFor="event-end-date">
+                        Last day (optional)
+                      </label>
+                      <input
+                        type="date"
+                        id="event-end-date"
+                        name="end_date"
+                        value={formData.end_date}
+                        min={String(formData.date || "")}
+                        onChange={handleInputChange}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+                        aria-describedby="event-end-date-help"
+                      />
+                      <p id="event-end-date-help" className="mt-1 text-xs text-gray-500">
+                        Only for events lasting more than one day.
+                      </p>
                     </div>
 
                     <div>

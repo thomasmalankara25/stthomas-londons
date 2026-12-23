@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { cardHoverVariants, buttonVariants } from "@/lib/animations"
 import type { Event } from "@/lib/supabase"
+import { formatEventDates } from "@/lib/utils"
 
 interface EventsCarouselProps {
   events: Event[]
@@ -31,16 +32,6 @@ export function EventsCarousel({ events }: EventsCarouselProps) {
     window.addEventListener("resize", handleResize)
     return () => window.removeEventListener("resize", handleResize)
   }, [])
-
-  const formatEventDate = (dateString: string) => {
-    const date = new Date(`${dateString}T00:00:00`)
-    if (isNaN(date.getTime())) return dateString
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    })
-  }
 
   const maxIndex = Math.max(0, events.length - itemsPerView)
 
@@ -118,7 +109,7 @@ export function EventsCarousel({ events }: EventsCarouselProps) {
                 <div className="p-6 flex flex-1 flex-col">
                   <div className="flex items-center gap-2 text-gray-600 mb-3">
                     <Calendar className="h-4 w-4 text-[#7A5C36]" />
-                    <span className="text-sm">{formatEventDate(event.event_date || event.date || "")}</span>
+                    <span className="text-sm">{formatEventDates(event, { month: "short" })}</span>
                   </div>
 
                   <h3 className="text-xl font-semibold mb-2 text-gray-800 line-clamp-2">{event.title}</h3>

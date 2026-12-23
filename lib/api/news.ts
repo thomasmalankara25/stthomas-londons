@@ -9,6 +9,7 @@ export interface CreateNewsData {
   author: string
   status: "draft" | "published" | "hidden"
   image_url?: string
+  show_until?: string | null
 }
 
 export interface UpdateNewsData extends Partial<CreateNewsData> {
@@ -76,7 +77,6 @@ export class NewsService {
     const finalData = {
       ...dataToUpdate,
       updated_at: new Date().toISOString(),
-      ...(dataToUpdate.status === "published" && { published_at: new Date().toISOString() }),
     }
 
     const { data, error } = await supabase.from("news").update(finalData).eq("id", id).select().single()
@@ -84,6 +84,23 @@ export class NewsService {
     if (error) {
       console.error("Error updating news:", error)
       throw new Error("Failed to update news")
+    }
+
+    // The publishing date is set once. Correcting an old article must not make it look new.
+    if (data.status === "published" && !data.published_at) {
+      const { data: dated, error: dateError } = await supabase
+        .from("news")
+        .update({ published_at: new Date().toISOString() })
+        .eq("id", id)
+        .select()
+        .single()
+
+      if (dateError) {
+        console.error("Error dating news:", dateError)
+        throw new Error("Failed to update news")
+      }
+
+      return dated
     }
 
     return data

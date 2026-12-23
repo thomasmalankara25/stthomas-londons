@@ -1,6 +1,6 @@
 "use client"
 
-import { formatTime } from "@/lib/utils"
+import { formatEventDates, formatTime } from "@/lib/utils"
 import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
@@ -50,23 +50,6 @@ export default function EventDetailPage() {
       fetchEvent()
     }
   }, [eventId])
-
-  const formatEventDate = (dateString: string) => {
-    const date = new Date(`${dateString}T00:00:00`)
-    if (isNaN(date.getTime())) return dateString
-    return date.toLocaleDateString("en-US", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    })
-  }
-
-  // Get the date to display (prefer event_date, fallback to date)
-  const getEventDate = () => {
-    if (!event) return ""
-    return event.event_date || event.date || ""
-  }
 
   const getEventUrl = () => {
     if (typeof window !== 'undefined') {
@@ -281,7 +264,7 @@ export default function EventDetailPage() {
                    <div className="flex items-start gap-3">
                      <Calendar className="w-5 h-5 text-[#7A5C36] mt-1 flex-shrink-0" />
                      <div>
-                       <p className="font-medium text-gray-900">{formatEventDate(getEventDate())}</p>
+                       <p className="font-medium text-gray-900">{formatEventDates(event, { weekday: "long" })}</p>
                        {event.time && <p className="text-sm text-gray-600">{formatTime(event.time)}</p>}
                      </div>
                    </div>

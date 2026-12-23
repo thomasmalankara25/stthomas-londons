@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge"
 import { RichTextEditor } from "@/components/ui/rich-text-editor"
 import { AdminAuthGuard } from "@/components/admin-auth-guard"
 import { newsService } from "@/lib/api/news"
+import { NEWS_CURRENT_DAYS } from "@/lib/utils"
 import { uploadFileToS3 } from "@/lib/s3-upload"
 
 const categories = [
@@ -36,6 +37,7 @@ export default function EditNews() {
     author: "",
     status: "draft" as "draft" | "published" | "hidden",
     image_url: "",
+    show_until: "",
   })
 
   const [imagePreview, setImagePreview] = useState<string | null>(null)
@@ -63,6 +65,7 @@ export default function EditNews() {
           author: newsData.author || "",
           status: (newsData.status as "draft" | "published" | "hidden") || "draft",
           image_url: newsData.image_url || "",
+          show_until: newsData.show_until || "",
         })
         if (newsData.image_url) {
           setImagePreview(newsData.image_url)
@@ -149,6 +152,7 @@ export default function EditNews() {
       const finalData = {
         id: Number.parseInt(params.id),
         ...formData,
+        show_until: formData.show_until || null,
         image_url: imageUrl,
         status,
       }
@@ -375,6 +379,25 @@ export default function EditNews() {
                         </option>
                       ))}
                     </select>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 mb-2 block" htmlFor="news-show-until">
+                      Current until (optional)
+                    </label>
+                    <input
+                      type="date"
+                      id="news-show-until"
+                      name="show_until"
+                      value={formData.show_until}
+                      onChange={handleInputChange}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+                      aria-describedby="news-show-until-help"
+                    />
+                    <p id="news-show-until-help" className="mt-1 text-xs text-gray-500">
+                      After this day the article leaves Home and moves to Earlier News. If empty, it moves{" "}
+                      {NEWS_CURRENT_DAYS} days after publishing.
+                    </p>
                   </div>
 
                   <div>
