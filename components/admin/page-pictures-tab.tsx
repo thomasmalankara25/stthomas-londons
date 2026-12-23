@@ -66,7 +66,7 @@ export function PagePicturesTab() {
         </p>
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {(Object.keys(PAGES) as PageKey[]).map((page) => (
+        {(Object.keys(PAGES) as PageKey[]).filter((page) => page !== "home").map((page) => (
           <Card key={page} className="overflow-hidden">
             <div className="relative h-40 bg-gray-100">
               <Image src={pictures[page] ?? PAGES[page].original} alt={`Current picture for ${PAGES[page].name}`} fill className="object-cover" />

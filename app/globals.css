@@ -298,14 +298,74 @@ main {
   .hero-spark { display: none; }
 }
 
-/* The church picture on Home melts into the sky instead of ending in a hard edge. */
-.hero-church {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 88%, transparent 99%);
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 88%, transparent 99%);
+
+/* Home opening: the drone picture opens like a film, light passes over it, the name rises. */
+.home-hero-camera { animation: hero-settle 7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.home-hero-warmth {
+  background: linear-gradient(205deg, rgba(255, 170, 74, 0.5), rgba(255, 170, 74, 0.12) 42%, transparent 65%);
+  mix-blend-mode: multiply;
 }
-@media (max-width: 1023px) {
-  .hero-church {
-    -webkit-mask-image: linear-gradient(#000 82%, transparent 98%);
-    mask-image: linear-gradient(#000 82%, transparent 98%);
+.home-hero-shade {
+  background: linear-gradient(rgba(43, 26, 14, 0) 8%, rgba(43, 26, 14, 0.72) 42%, rgba(43, 26, 14, 0.94) 74%);
+}
+.home-hero-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16%;
+  background: #000;
+  transform: scaleY(0);
+  animation: hero-open 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.25s backwards;
+}
+.home-hero-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 226, 168, 0.45) 50%, transparent 60%);
+  mix-blend-mode: screen;
+  transform: translateX(-110%);
+  animation: hero-sweep 2.6s ease-in-out 1s both;
+}
+.home-hero-line { transform-origin: left; animation: hero-draw 0.9s ease-out 0.7s backwards; }
+.home-hero-rise { animation: hero-up 0.9s ease-out 0.9s backwards; }
+.home-hero-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.home-hero-word {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(100deg, #fff 42%, #ffd98a 50%, #fff 58%) 100% 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation:
+    hero-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+    hero-shine 1.8s ease-in-out both;
+}
+@media (min-width: 1024px) {
+  .home-hero-shade {
+    background:
+      linear-gradient(90deg, #2b1a0e 6%, rgba(43, 26, 14, 0.9) 28%, rgba(43, 26, 14, 0.58) 46%, rgba(43, 26, 14, 0) 68%),
+      linear-gradient(transparent 70%, rgba(43, 26, 14, 0.45));
   }
+}
+/* Small laptops: the words reach further across, so the shade does too. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .home-hero-shade {
+    background:
+      linear-gradient(90deg, #2b1a0e 8%, rgba(43, 26, 14, 0.92) 40%, rgba(43, 26, 14, 0.74) 62%, rgba(43, 26, 14, 0) 88%),
+      linear-gradient(transparent 70%, rgba(43, 26, 14, 0.45));
+  }
+}
+@keyframes hero-settle { from { transform: scale(1.14); filter: brightness(0.35); } }
+@keyframes hero-open { from { transform: scaleY(1); } }
+@keyframes hero-sweep { to { transform: translateX(110%); } }
+@keyframes hero-draw { from { transform: scaleX(0); } }
+@keyframes hero-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes hero-word { from { transform: translateY(112%); } }
+@keyframes hero-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-camera, .home-hero-line, .home-hero-rise, .home-hero-word { animation: none; }
+  .home-hero-bar, .home-hero-sweep { display: none; }
 }

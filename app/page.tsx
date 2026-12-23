@@ -16,9 +16,8 @@ import { formatDateForDisplay, formatTime, splitEventsByDate } from "@/lib/utils
 import { motion } from "framer-motion"
 import { AnimatedWrapper } from "@/components/animated-wrapper"
 import { AnimatedSection } from "@/components/animated-section"
-import { HeroLight } from "@/components/page-hero"
+import { HomeHero } from "@/components/home-hero"
 import { SpecialServices } from "@/components/special-services"
-import { getPagePictures, PAGES } from "@/lib/api/page-pictures"
 import { AnimatedGrid } from "@/components/animated-grid"
 import { Calendar, MapPin, Mail, Building2 } from "lucide-react"
 import {
@@ -38,11 +37,9 @@ export default function Home() {
   const [isLoadingEvents, setIsLoadingEvents] = useState(true)
   const [massSettings, setMassSettings] = useState<MassSettings | null>(null)
   const [isLoadingMass, setIsLoadingMass] = useState(true)
-  const [skyPicture, setSkyPicture] = useState<string>(PAGES.home.original)
 
   useEffect(() => {
     loadData()
-    getPagePictures().then((pictures) => pictures.home && setSkyPicture(pictures.home))
   }, [])
 
   const loadData = async () => {
@@ -94,126 +91,7 @@ export default function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative bg-[#F5F1EB] overflow-hidden">
-          {/* Video background with blur effect */}
-          <div className="absolute inset-0 z-0">
-            <video autoPlay muted loop playsInline className="w-full h-full object-cover blur-sm">
-              <source
-                src="https://thomasbucket26.s3.us-east-2.amazonaws.com/WhatsApp+Video+2025-10-01+at+02.06.42_4ac872b1.mp4"
-                type="video/mp4"
-              />
-            </video>
-          </div>
-
-          {/* Darker gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60 z-[1]"></div>
-
-          {/* Brown background section with overlay pattern */}
-          <motion.div
-            className="absolute top-0 right-0 hidden md:block md:w-1/3 h-full bg-[#A67C52]"
-            style={{ zIndex: 9 }}
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            transition={{ duration: 1, delay: 0.5, ease: [0.0, 0.0, 0.2, 1] }}
-          >
-            <div className="absolute inset-0 overflow-hidden">
-              <Image src={skyPicture} alt="" fill priority className="hero-photo object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#A67C52]/70 via-[#A67C52]/45 to-[#8A5F33]/50"></div>
-            </div>
-            <div className="absolute inset-0 opacity-30">
-              <Image
-                src="/images/lines-overlay-pattern.png"
-                alt=""
-                fill
-                className="object-cover object-center"
-                style={{ mixBlendMode: "overlay" }}
-              />
-            </div>
-            <HeroLight />
-          </motion.div>
-
-          <div className="container mx-auto px-4 py-2 md:px-8 md:py-4 lg:py-6 relative z-20">
-            <div className="grid lg:grid-cols-2  lg:gap-22 items-center mb-0">
-              {/* Image section */}
-              <motion.div
-                className="relative flex justify-center order-1 lg:order-2 lg:justify-end lg:mb-0 hidden md:flex"
-                variants={heroImageVariants}
-                initial="hidden"
-                animate="visible"
-              >
-                <motion.div
-                  className="relative w-[350px] h-[350px] sm:w-[450px] sm:h-[450px] md:w-[550px] md:h-[550px] lg:w-[650px] lg:h-[650px]"
-                  
-                  animate="animate"
-                >
-                  <div className="relative w-full h-full">
-                    <Image
-                      src="https://thomasbucket26.s3.us-east-2.amazonaws.com/image12.png"
-                      alt="St. Thomas Malankara Catholic Church building"
-                      fill
-                      style={{position: "absolute", height: "100%", width: "100%", left: "11%", top: "5%", right: "0", bottom: "0", objectPosition: "center 25%", color: "transparent"}}
-                      className="hero-church object-cover object-center"
-                      
-                      priority
-                    />
-                  </div>
-                </motion.div>
-              </motion.div>
-
-              {/* Text content */}
-              <motion.div
-                className="space-y-6 md:space-y-8 max-w-lg md:max-w-[60%] lg:max-w-lg mx-auto md:mx-0 md:text-left text-center order-2 lg:order-1 px-2 md:px-0 py-8 md:py-12 flex flex-col md:items-start items-center w-full"
-                variants={slideInLeftVariants}
-                initial="hidden"
-                animate="visible"
-              >
-                <motion.div
-                  className="flex items-center justify-center md:justify-start gap-4"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.8 }}
-                >
-                  <div className="w-8 md:w-12 h-px bg-[#A67C52]"></div>
-                  <span className="text-[#D4B896] text-sm font-medium tracking-wide">We Believe in God</span>
-                </motion.div>
-
-                <motion.h1
-                  className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl lg:w-[130%] font-bold text-white leading-tight"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 1 }}
-                >
-                  St. Thomas Malankara Catholic Church
-                </motion.h1>
-
-                <motion.p
-                  className="text-gray-100 text-base md:text-lg leading-relaxed"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.2 }}
-                >
-                  Malankara Catholic Church is one of the oriental Catholic rites of the Catholic Church, based in
-                  Kerala, India. It belongs to the Antiochian liturgical family formed by the reunion movement with the
-                  Universal Catholic Church by the Malankara Orthodox bishop Mar Ivanios in 1930.
-                </motion.p>
-
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 1.4 }}
-                >
-                  <Link href="/register">
-                    <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                      <Button variant="parish" size="site">
-                        REGISTER WITH US
-                      </Button>
-                    </motion.div>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        <HomeHero />
 
         <SpecialServices />
 
