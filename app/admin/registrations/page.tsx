@@ -25,7 +25,7 @@ export default function RegistrationsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
   const [searchTerm, setSearchTerm] = useState("")
-  const [filterStatus, setFilterStatus] = useState<"all" | "upcoming" | "draft">("all")
+  const [filterStatus, setFilterStatus] = useState<"all" | "upcoming" | "draft" | "hidden">("all")
 
   useEffect(() => {
     loadRegistrations()
@@ -252,6 +252,7 @@ export default function RegistrationsPage() {
                 <option value="all">All Events</option>
                 <option value="upcoming">Upcoming</option>
                 <option value="draft">Draft</option>
+                <option value="hidden">Hidden</option>
               </select>
             </div>
           </div>

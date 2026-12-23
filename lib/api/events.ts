@@ -10,7 +10,7 @@ export interface CreateEventData {
   location: string
   category: string
   attendees: string
-  status: "draft" | "upcoming"
+  status: "draft" | "upcoming" | "hidden"
   image_url?: string
   registration_form?: {
     enabled: boolean
@@ -55,7 +55,7 @@ export class EventsService {
   }
 
   async getById(id: number): Promise<Event | null> {
-    const { data, error } = await supabase.from("events").select("*").eq("id", id).single()
+    const { data, error } = await supabase.from("events").select("*").eq("id", id).maybeSingle()
 
     if (error) {
       console.error("Error fetching event by id:", error)
@@ -96,6 +96,23 @@ export class EventsService {
     if (error) {
       console.error("Error updating event:", error)
       throw new Error("Failed to update event")
+    }
+
+    return data
+  }
+
+  /** Hides a published event from the website, or shows it again. Changes nothing else about it. */
+  async setHidden(id: number, hidden: boolean): Promise<Event> {
+    const { data, error } = await supabase
+      .from("events")
+      .update({ status: hidden ? "hidden" : "upcoming" })
+      .eq("id", id)
+      .select()
+      .single()
+
+    if (error) {
+      console.error("Error changing event visibility:", error)
+      throw new Error("Failed to change event visibility")
     }
 
     return data

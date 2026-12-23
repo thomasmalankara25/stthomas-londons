@@ -36,7 +36,8 @@ export default function EventDetailPage() {
       try {
         setLoading(true)
         const eventData = await getEventById(eventId)
-        setEvent(eventData)
+        // Drafts and hidden events are not on the website, even for a signed-in administrator.
+        setEvent(eventData?.status === "upcoming" ? eventData : null)
       } catch (err) {
         setError("Failed to load event details")
         console.error("Error fetching event:", err)
