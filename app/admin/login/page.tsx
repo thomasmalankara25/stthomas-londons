@@ -56,7 +56,7 @@ export default function AdminLogin() {
         <Card className="shadow-lg">
           <CardHeader className="text-center space-y-4">
             <div className="flex justify-center">
-              <SiteLogos both className="gap-3" parishClassName="h-20 w-20" malankaraClassName="h-14 w-14" />
+              <SiteLogos both className="gap-3" size="h-28 w-28" />
             </div>
             <div>
               <CardTitle className="text-2xl font-bold text-[#8B6F47]">Admin Login</CardTitle>

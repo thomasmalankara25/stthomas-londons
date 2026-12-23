@@ -108,7 +108,7 @@ export function MobileMenu() {
                     transition={{ delay: 0.4, duration: 0.4 }}
                   >
                     <div className="w-6 h-px bg-[#8B6F47]"></div>
-                    <SiteLogos both={pathname === "/"} className="mx-2" parishClassName="h-11 w-11" malankaraClassName="h-8 w-8" />
+                    <SiteLogos both={pathname === "/"} className="mx-2" size="h-16 w-16" />
                     <div className="w-6 h-px bg-[#8B6F47]"></div>
                   </motion.div>
                 </div>

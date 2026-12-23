@@ -73,7 +73,7 @@ export function AdminNavigation() {
         >
           <Link href="/admin" className="flex items-center gap-3 group">
             <div className="flex items-center gap-3">
-              <SiteLogos both parishClassName="h-10 w-10" malankaraClassName="h-8 w-8" />
+              <SiteLogos both size="h-14 w-14 sm:h-16 sm:w-16" />
               <div className="flex flex-col">
                 <motion.div
                   className="text-sm font-bold text-white tracking-wider group-hover:text-gray-300 transition-colors duration-200"
