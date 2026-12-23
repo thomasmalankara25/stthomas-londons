@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
+import { PagePicturesTab } from "@/components/admin/page-pictures-tab"
+import { SpecialServicesTab } from "@/components/admin/special-services-tab"
 import { AdminAuthGuard } from "@/components/admin-auth-guard"
 import { newsService } from "@/lib/api/news"
 import { eventsService } from "@/lib/api/events"
@@ -251,10 +253,12 @@ export default function AdminPanel() {
           )}
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 lg:w-[400px]">
+            <TabsList className="flex h-auto w-full flex-wrap justify-start lg:w-fit">
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="news">News</TabsTrigger>
               <TabsTrigger value="events">Events</TabsTrigger>
+              <TabsTrigger value="special">Special Services</TabsTrigger>
+              <TabsTrigger value="pictures">Page Pictures</TabsTrigger>
               <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
 
@@ -423,6 +427,14 @@ export default function AdminPanel() {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="special">
+              <SpecialServicesTab />
+            </TabsContent>
+
+            <TabsContent value="pictures">
+              <PagePicturesTab />
             </TabsContent>
 
             {/* News Tab */}

@@ -14,7 +14,7 @@ export function MobileMenu() {
   // Close menu when screen size changes to desktop
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         setIsOpen(false)
       }
     }
@@ -39,7 +39,7 @@ export function MobileMenu() {
     <>
       {/* Mobile Menu Button */}
       <motion.button
-        className="md:hidden text-[#8B6F47]"
+        className="lg:hidden text-[#8B6F47]"
         onClick={() => setIsOpen(true)}
         aria-label="Open menu"
         variants={buttonVariants}
@@ -64,7 +64,7 @@ export function MobileMenu() {
           <>
             {/* Backdrop */}
             <motion.div
-              className="fixed inset-0 bg-black/50 z-50 md:hidden"
+              className="fixed inset-0 bg-black/50 z-50 lg:hidden"
               onClick={() => setIsOpen(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

@@ -4,12 +4,13 @@ import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { PageHero } from "@/components/page-hero"
 import { Calendar, Clock, MapPin, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { MobileMenu } from "@/components/mobile-menu"
 import { eventsService } from "@/lib/api/events"
 import type { Event } from "@/lib/supabase"
-import { formatDateForDisplay, splitEventsByDate } from "@/lib/utils"
+import { formatDateForDisplay, formatTime, splitEventsByDate } from "@/lib/utils"
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([])
@@ -51,7 +52,7 @@ export default function EventsPage() {
                         fill
                         className="object-cover"
                       />
-                      <span className="absolute left-4 top-4 rounded-full bg-[#A67C52] px-3 py-1 text-xs font-medium text-white">
+                      <span className="absolute left-4 top-4 rounded-full bg-[#7A5C36] px-3 py-1 text-xs font-medium text-white">
                         {event.category}
                       </span>
                     </div>
@@ -62,25 +63,25 @@ export default function EventsPage() {
                       <div className="mb-4 space-y-2 text-gray-600">
                       {event.date && (
                         <div className="flex items-center gap-2">
-                          <Calendar className="h-4 w-4 text-[#A67C52]" />
+                          <Calendar className="h-4 w-4 text-[#7A5C36]" />
                           <span className="text-sm">{formatDate(event.date || event.event_date)}</span>
                         </div>
                       )}
                       {event.time && (
                         <div className="flex items-center gap-2">
-                          <Clock className="h-4 w-4 text-[#A67C52]" />
-                          <span className="text-sm">{event.time}</span>
+                          <Clock className="h-4 w-4 text-[#7A5C36]" />
+                          <span className="text-sm">{formatTime(event.time)}</span>
                         </div>
                       )}
                       {event.location && (
                         <div className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4 text-[#A67C52]" />
+                          <MapPin className="h-4 w-4 text-[#7A5C36]" />
                           <span className="text-sm">{event.location}</span>
                         </div>
                       )}
                       {event.attendees && (
                         <div className="flex items-center gap-2">
-                          <Users className="h-4 w-4 text-[#A67C52]" />
+                          <Users className="h-4 w-4 text-[#7A5C36]" />
                           <span className="text-sm">{event.attendees}</span>
                         </div>
                       )}
@@ -95,7 +96,7 @@ export default function EventsPage() {
 
                      
                          <Link href={`/events/${event.id}`}>
-                          <Button className="w-full rounded-sm bg-[#A67C52] py-2 text-sm font-medium tracking-wide text-white hover:bg-[#8B6F47]">
+                          <Button variant="parish" size="site" className="w-full">
                             KNOW MORE
                           </Button>
                         </Link>
@@ -111,35 +112,12 @@ export default function EventsPage() {
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden bg-[#a67c52] py-16 md:py-24">
-          {/* People silhouette overlay */}
-          <div className="absolute right-0 bottom-0 h-full w-full opacity-5">
-            <Image
-              src="https://www.pngmart.com/files/7/Abstract-Lines-PNG-Pic.png"
-              alt=""
-              fill
-              className="object-cover object-center"
-              style={{ mixBlendMode: "overlay" }}
-            />
-          </div>
-
-          <div className="container relative z-10 mx-auto px-4 md:px-8">
-            <div className="mx-auto max-w-4xl text-center">
-              <div className="mb-6 flex items-center justify-center gap-4">
-                <span className="inline-block h-px w-12 bg-white/60" />
-                <span className="text-sm font-medium tracking-wide text-white/90">Church Events</span>
-                <span className="inline-block h-px w-12 bg-white/60" />
-              </div>
-              <h1 className="mb-6 text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl">
-                Upcoming Events
-              </h1>
-              <p className="mx-auto max-w-3xl text-lg leading-relaxed text-white/90">
-                Join us for meaningful gatherings, spiritual opportunities, and community celebrations designed to
-                strengthen our faith and fellowship.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          page="events"
+          label="Church Events"
+          title="Events"
+          text="Join us for meaningful gatherings, spiritual opportunities, and community celebrations designed to strengthen our faith and fellowship."
+        />
 
         {/* Upcoming Events */}
         <section className="bg-white py-16">
@@ -147,10 +125,10 @@ export default function EventsPage() {
             <div className="mx-auto mb-12 max-w-3xl text-center">
               <div className="mb-6 flex items-center justify-center gap-4">
                 <span className="inline-block h-px w-12 bg-[#A67C52]" />
-                <span className="text-sm font-medium tracking-wide text-[#A67C52]">Coming Soon</span>
+                <span className="text-sm font-medium tracking-wide text-[#7A5C36]">Coming Soon</span>
                 <span className="inline-block h-px w-12 bg-[#A67C52]" />
               </div>
-              <h2 className="mb-6 text-3xl font-bold leading-tight text-gray-800 md:text-4xl">Upcoming Events</h2>
+              <h2 className="mb-6 text-3xl font-bold leading-tight text-gray-800 md:text-[2.5rem]">Upcoming Events</h2>
               <p className="text-lg leading-relaxed text-gray-600">
                 Mark your calendars and join us for these upcoming occasions. Each event is an opportunity to grow in
                 faith, connect with others, and serve our community.
@@ -165,7 +143,7 @@ export default function EventsPage() {
             ) : error ? (
               <div className="text-center py-12">
                 <p className="text-red-600 mb-4">{error}</p>
-                <Button onClick={loadEvents} className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">
+                <Button variant="parish" size="site" onClick={loadEvents}>
                   Try Again
                 </Button>
               </div>
@@ -185,7 +163,7 @@ export default function EventsPage() {
         {!isLoading && !error && past.length > 0 && (
           <section className="bg-[#f8f4ef] py-16">
             <div className="container mx-auto px-4 md:px-8">
-              <h2 className="mb-12 text-center text-3xl font-bold leading-tight text-gray-800 md:text-4xl">
+              <h2 className="mb-12 text-center text-3xl font-bold leading-tight text-gray-800 md:text-[2.5rem]">
                 Past events and notices
               </h2>
               <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">{past.map(renderCard)}</div>
@@ -204,20 +182,20 @@ export default function EventsPage() {
             </video>
           </div>
           <div className="container relative z-10">
-            <h2 className="mb-6 text-2xl font-semibold text-white md:text-4xl">Join Our Community</h2>
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-white md:text-[2.5rem]">Join Our Community</h2>
             <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-300">
               Be part of our growing church family and experience the joy of fellowship, spiritual growth, and service.
             </p>
             <div className="flex justify-center gap-4">
               <Link href="/register">
-                <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm">
+                <Button variant="parish" size="site">
                   REGISTER NOW
                 </Button>
               </Link>
               {/* Donate Button - Temporarily Hidden */}
               {/* <Button
                 variant="outline"
-                className="text-[#a67c52] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
+                className="text-[#7A5C36] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
               >
                 DONATE FUND
               </Button> */}

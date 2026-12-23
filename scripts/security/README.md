@@ -56,3 +56,8 @@ In a private browser window, signed out:
 - the home page, events, news and gallery all open
 - `/api/membership` shows an error
 - `/admin` sends you to the login page
+
+## Release 1 (December 2026)
+Run `5-release-1.sql` once, before the release goes live. It adds the special services
+and page pictures tables with the same protection. It is safe to run again, and the
+website keeps working if it has not been run yet: Home simply shows no highlight.

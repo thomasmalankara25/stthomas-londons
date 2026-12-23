@@ -111,13 +111,13 @@ export default function NewsArticle() {
           </div>
         </header>
 
-        <div className="container mx-auto px-4 md:px-6 py-16">
+        <div className="container mx-auto px-4 md:px-8 py-16">
           <div className="max-w-2xl mx-auto text-center">
             <h1 className="text-3xl font-bold text-gray-800 mb-4">Article Not Found</h1>
             <p className="text-gray-600 mb-8">{error}</p>
             <div className="space-y-4">
               <Link href="/news">
-                <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">Back to News</Button>
+                <Button variant="parish" size="site">Back to News</Button>
               </Link>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function NewsArticle() {
       <main>
         {/* Breadcrumb */}
         <section className="bg-white py-4 border-b">
-          <div className="container mx-auto px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-8">
             <div className="flex items-center gap-2 text-sm text-gray-600">
               <Link href="/" className="hover:text-[#A67C52]">
                 Home
@@ -151,13 +151,13 @@ export default function NewsArticle() {
 
         {/* Article Content */}
         <section className="py-12 bg-white">
-          <div className="container mx-auto px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-8">
             <div className="max-w-4xl mx-auto">
               {/* Back Button */}
               <div className="mb-8">
                 <Link
                   href="/news"
-                  className="inline-flex items-center gap-2 text-[#A67C52] hover:text-[#8B6F47] font-medium"
+                  className="inline-flex items-center gap-2 text-[#7A5C36] hover:text-[#8B6F47] font-medium"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Back to News
@@ -167,12 +167,12 @@ export default function NewsArticle() {
               {/* Article Header */}
               <header className="mb-8">
                 <div className="mb-4">
-                  <span className="inline-block bg-[#A67C52] text-white px-3 py-1 rounded-full text-sm font-medium">
+                  <span className="inline-block bg-[#7A5C36] text-white px-3 py-1 rounded-full text-sm font-medium">
                     {article.category}
                   </span>
                 </div>
 
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-tight mb-6">
+                <h1 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-6">
                   {article.title}
                 </h1>
 
@@ -291,7 +291,7 @@ export default function NewsArticle() {
                   </div>
 
                   <Link href="/news">
-                    <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">View All News</Button>
+                    <Button variant="parish" size="site">View All News</Button>
                   </Link>
                 </div>
               </footer>
@@ -302,7 +302,7 @@ export default function NewsArticle() {
         {/* Related Articles */}
         {relatedNews.length > 0 && (
           <section className="py-12 bg-[#F5F1EB]">
-            <div className="container mx-auto px-4 md:px-6">
+            <div className="container mx-auto px-4 md:px-8">
               <div className="max-w-4xl mx-auto">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center">Related Articles</h2>
 
@@ -317,7 +317,7 @@ export default function NewsArticle() {
                             fill
                             className="object-cover"
                           />
-                          <span className="absolute left-4 top-4 rounded-full bg-[#A67C52] px-3 py-1 text-xs font-medium text-white">
+                          <span className="absolute left-4 top-4 rounded-full bg-[#7A5C36] px-3 py-1 text-xs font-medium text-white">
                             {relatedArticle.category}
                           </span>
                         </div>
@@ -357,20 +357,20 @@ export default function NewsArticle() {
             </video>
           </div>
           <div className="container relative z-10">
-            <h2 className="mb-6 text-2xl font-semibold text-white md:text-4xl">Join Our Community</h2>
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-white md:text-[2.5rem]">Join Our Community</h2>
             <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-300">
               Be part of our growing church family and experience the joy of fellowship, spiritual growth, and service.
             </p>
             <div className="flex justify-center gap-4">
               <Link href="/register">
-                <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm">
+                <Button variant="parish" size="site">
                   REGISTER NOW
                 </Button>
               </Link>
               {/* Donate Button - Temporarily Hidden */}
               {/* <Button
                 variant="outline"
-                className="text-[#a67c52] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
+                className="text-[#7A5C36] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
               >
                 DONATE FUND
               </Button> */}

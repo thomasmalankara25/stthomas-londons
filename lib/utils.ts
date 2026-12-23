@@ -165,3 +165,19 @@ export function csvCell(value: unknown): string {
   const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw
   return `"${safe.replace(/"/g, '""')}"`
 }
+
+/**
+ * One way of writing times: 02:30 PM, 14:30, 9.30 PM and 21:30:00 all become
+ * 2:30 p.m. style. Anything else ("After Mass") is returned as it was typed.
+ */
+export function formatTime(value: string | null | undefined): string {
+  const text = (value ?? "").trim()
+  const match = /^(\d{1,2})(?:[:.](\d{2}))?(?::\d{2})?\s*(?:([ap])\.?\s*m\.?)?$/i.exec(text)
+  if (!match || (!match[2] && !match[3])) return text
+  let hour = Number(match[1])
+  const half = match[3]?.toLowerCase()
+  if (hour > 23 || Number(match[2] ?? 0) > 59 || (half && (hour < 1 || hour > 12))) return text
+  const afternoon = half ? half === "p" : hour >= 12
+  hour = hour % 12 || 12
+  return `${hour}:${match[2] ?? "00"} ${afternoon ? "p.m." : "a.m."}`
+}

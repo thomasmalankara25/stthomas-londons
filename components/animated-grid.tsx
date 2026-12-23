@@ -37,7 +37,7 @@ export function AnimatedGrid({ children, className = "", staggerDelay = 0.1 }: A
       className={className}
     >
       {React.Children.map(children, (child, index) => (
-        <motion.div key={index} variants={staggerItemVariants}>
+        <motion.div key={index} variants={staggerItemVariants} className="h-full">
           {child}
         </motion.div>
       ))}

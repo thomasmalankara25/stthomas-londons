@@ -12,10 +12,12 @@ import { eventsService } from "@/lib/api/events"
 import type { Event } from "@/lib/supabase"
 import { massService } from "@/lib/api/mass"
 import type { MassSettings } from "@/lib/supabase"
-import { formatDateForDisplay, splitEventsByDate } from "@/lib/utils"
+import { formatDateForDisplay, formatTime, splitEventsByDate } from "@/lib/utils"
 import { motion } from "framer-motion"
 import { AnimatedWrapper } from "@/components/animated-wrapper"
 import { AnimatedSection } from "@/components/animated-section"
+import { HomeHero } from "@/components/home-hero"
+import { SpecialServices } from "@/components/special-services"
 import { AnimatedGrid } from "@/components/animated-grid"
 import { Calendar, MapPin, Mail, Building2 } from "lucide-react"
 import {
@@ -89,125 +91,13 @@ export default function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative bg-[#F5F1EB] overflow-hidden">
-          {/* Video background with blur effect */}
-          <div className="absolute inset-0 z-0">
-            <video autoPlay muted loop playsInline className="w-full h-full object-cover blur-sm">
-              <source
-                src="https://thomasbucket26.s3.us-east-2.amazonaws.com/WhatsApp+Video+2025-10-01+at+02.06.42_4ac872b1.mp4"
-                type="video/mp4"
-              />
-            </video>
-          </div>
+        <HomeHero />
 
-          {/* Darker gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60 z-[1]"></div>
-
-          {/* Brown background section with overlay pattern */}
-          <motion.div
-            className="absolute top-0 right-0 hidden md:block md:w-1/3 h-full bg-[#A67C52]"
-            style={{ zIndex: 9 }}
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            transition={{ duration: 1, delay: 0.5, ease: [0.0, 0.0, 0.2, 1] }}
-          >
-            <div className="absolute inset-0 opacity-30">
-              <Image
-                src="/images/lines-overlay-pattern.png"
-                alt=""
-                fill
-                className="object-cover object-center"
-                style={{ mixBlendMode: "overlay" }}
-              />
-            </div>
-          </motion.div>
-
-          <div className="container mx-auto px-2 py-2 md:px-4 md:py-4 lg:py-6 relative z-20">
-            <div className="grid lg:grid-cols-2  lg:gap-22 items-center mb-0">
-              {/* Image section */}
-              <motion.div
-                className="relative flex justify-center order-1 lg:order-2 lg:justify-end lg:mb-0 hidden md:flex"
-                variants={heroImageVariants}
-                initial="hidden"
-                animate="visible"
-              >
-                <motion.div
-                  className="relative w-[350px] h-[350px] sm:w-[450px] sm:h-[450px] md:w-[550px] md:h-[550px] lg:w-[650px] lg:h-[650px]"
-                  
-                  animate="animate"
-                >
-                  <div className="relative w-full h-full">
-                    <Image
-                      src="https://thomasbucket26.s3.us-east-2.amazonaws.com/image12.png"
-                      alt="Jesus Christ in prayer - kneeling in white robes with hands clasped"
-                      fill
-                      style={{position: "absolute", height: "100%", width: "100%", left: "11%", top: "5%", right: "0", bottom: "0", objectPosition: "center 25%", color: "transparent"}}
-                      className="object-cover object-center"
-                      
-                      priority
-                    />
-                  </div>
-                </motion.div>
-              </motion.div>
-
-              {/* Text content */}
-              <motion.div
-                className="space-y-6 md:space-y-8 max-w-lg mx-auto md:text-left text-center order-2 lg:order-1 px-6 md:px-8 py-8 md:py-12 flex flex-col md:items-start items-center w-full"
-                variants={slideInLeftVariants}
-                initial="hidden"
-                animate="visible"
-              >
-                <motion.div
-                  className="flex items-center justify-center lg:justify-start gap-4"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.8 }}
-                >
-                  <div className="w-8 md:w-12 h-px bg-[#A67C52]"></div>
-                  <span className="text-[#D4B896] text-sm font-medium tracking-wide">We Believe in God</span>
-                </motion.div>
-
-                <motion.h1
-                  className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl md:w-[130%] font-bold text-white leading-tight"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 1 }}
-                >
-                  St. Thomas Malankara Catholic Church
-                </motion.h1>
-
-                <motion.p
-                  className="text-gray-100 text-base md:width-[110%]md:text-lg leading-relaxed"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.2 }}
-                >
-                  Malankara Catholic Church is one of the oriental Catholic rites of the Catholic Church, based in
-                  Kerala, India. It belongs to the Antiochian liturgical family formed by the reunion movement with the
-                  Universal Catholic Church by the Malankara Orthodox bishop Mar Ivanios in 1930.
-                </motion.p>
-
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 1.4 }}
-                >
-                  <Link href="/register">
-                    <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                      <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-6 py-2.5 md:px-8 md:py-3 text-sm font-medium tracking-wide rounded-sm">
-                        REGISTER WITH US
-                      </Button>
-                    </motion.div>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        <SpecialServices />
 
         {/* About Us Section */}
         <AnimatedSection className="py-16 bg-[#F5F1EB]">
-          <div className="container mx-auto px-8 md:px-16">
+          <div className="container mx-auto px-4 md:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* Image section */}
               <motion.div
@@ -218,7 +108,7 @@ export default function Home() {
                 viewport={{ once: true, margin: "-100px" }}
               >
                 <motion.div
-                  className="relative w-full max-w-[500px] mx-auto"
+                  className="relative w-full max-w-[500px] mx-auto lg:mx-0"
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.3 }}
                 >
@@ -227,7 +117,7 @@ export default function Home() {
                     alt="Jesus Christ teaching his disciples"
                     width={500}
                     height={350}
-                    className="w-full h-auto object-cover rounded-[40px]"
+                    className="w-full h-auto object-cover rounded-[20px]"
                   />
                 </motion.div>
               </motion.div>
@@ -248,11 +138,11 @@ export default function Home() {
                   transition={{ duration: 0.6, delay: 0.2 }}
                 >
                   <div className="w-12 h-px bg-[#A67C52]"></div>
-                  <span className="text-[#A67C52] text-sm font-medium tracking-wide">About Us</span>
+                  <span className="text-[#7A5C36] text-sm font-medium tracking-wide">About Us</span>
                 </motion.div>
 
                 <motion.h2
-                  className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-tight"
+                  className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -288,7 +178,7 @@ export default function Home() {
                 >
                   <Link href="/about">
                     <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                      <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-8 py-3 text-sm font-medium tracking-wide rounded-sm">
+                      <Button variant="parish" size="site">
                         READ MORE
                       </Button>
                     </motion.div>
@@ -301,7 +191,7 @@ export default function Home() {
 
         {/* Community Service Section */}
         <AnimatedSection className="py-16 bg-white">
-          <div className="container mx-auto px-8 md:px-16">
+          <div className="container mx-auto px-4 md:px-8">
             {/* Header */}
             <motion.div
               className="text-center mb-12"
@@ -318,11 +208,11 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 <div className="w-12 h-px bg-[#A67C52]"></div>
-                <span className="text-[#A67C52] text-sm font-medium tracking-wide">Our Services</span>
+                <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Our Services</span>
                 <div className="w-12 h-px bg-[#A67C52]"></div>
               </motion.div>
               <motion.h2
-                className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-tight mb-4"
+                className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -366,7 +256,7 @@ export default function Home() {
               ].map((service, index) => (
                 <motion.div
                   key={index}
-                  className="bg-[#F5F1EB] p-8 rounded-lg text-center"
+                  className="h-full bg-[#F5F1EB] p-8 rounded-[20px] text-center"
                   variants={cardHoverVariants}
                   whileHover="hover"
                   initial="rest"
@@ -400,7 +290,7 @@ export default function Home() {
             >
               <Link href="/community">
                 <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                  <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-8 py-3 text-sm font-medium tracking-wide rounded-sm">
+                  <Button variant="parish" size="site">
                     VIEW MORE
                   </Button>
                 </motion.div>
@@ -411,7 +301,7 @@ export default function Home() {
 
         {/* Mass Information Section */}
         <AnimatedSection className="py-16 bg-white">
-          <div className="container mx-auto px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-8">
             <motion.div
               className="text-center mb-12"
               initial={{ opacity: 0, y: 30 }}
@@ -427,11 +317,11 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 <div className="w-12 h-px bg-[#A67C52]"></div>
-                <span className="text-[#A67C52] text-sm font-medium tracking-wide">Mass Schedule</span>
+                <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Mass Schedule</span>
                 <div className="w-12 h-px bg-[#A67C52]"></div>
               </motion.div>
               <motion.h2
-                className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-tight mb-4"
+                className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -466,13 +356,13 @@ export default function Home() {
               </motion.div>
             ) : massSettings ? (
               <motion.div
-                className="max-w-6xl mx-auto"
+                className="mx-auto"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                <div className="grid lg:grid-cols-3 gap-8 items-start">
+                <div className="grid lg:grid-cols-3 gap-8">
                   {/* Priest Image */}
                   <motion.div
                     className="lg:col-span-1 flex justify-center lg:justify-start"
@@ -481,18 +371,18 @@ export default function Home() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.3 }}
                   >
-                    <div className="relative w-64 h-80 lg:w-72 lg:h-96">
+                    <div className="relative w-64 h-80 lg:w-full">
                       <Image
                         src="/images/Fr. Soji Mathew.jpeg"
                         alt="Rev. Fr. Soji Mathew Muruppel - Parish Priest"
                         fill
-                        className="object-cover object-center rounded-2xl shadow-lg"
+                        className="object-cover object-center rounded-[20px] shadow-lg"
                         style={{ objectPosition: "center top" }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent rounded-[20px]"></div>
                       <div className="absolute bottom-4 left-4 right-4 text-white">
                         <h4 className="font-semibold text-lg">Rev. Fr. Soji Mathew Muruppel</h4>
-                        <p className="text-sm opacity-90">Parish Priest</p>
+                        <p className="text-sm">Parish Priest</p>
                       </div>
                     </div>
                   </motion.div>
@@ -501,7 +391,7 @@ export default function Home() {
                   <div className="lg:col-span-2 grid md:grid-cols-2 gap-6">
                     {/* Church Information */}
                     <motion.div
-                      className="bg-[#f8f4ef] p-6 rounded-2xl border border-[#A67C52]/20"
+                      className="h-full bg-[#f8f4ef] p-6 rounded-[20px] border border-[#A67C52]/20"
                       initial={{ opacity: 0, x: -30 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -515,13 +405,13 @@ export default function Home() {
                       </div>
                       <div className="space-y-3">
                         <div>
-                          <p className="text-sm font-medium text-[#A67C52] mb-1">Church Name</p>
+                          <p className="text-sm font-medium text-[#7A5C36] mb-1">Church Name</p>
                           <p className="text-gray-700">{massSettings.church_name}</p>
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-[#A67C52] mb-1">Contact Email</p>
+                          <p className="text-sm font-medium text-[#7A5C36] mb-1">Contact Email</p>
                           <div className="flex items-center gap-2">
-                            <Mail className="w-4 h-4 text-[#A67C52]" />
+                            <Mail className="w-4 h-4 text-[#7A5C36]" />
                             <p className="text-gray-700">{massSettings.email}</p>
                           </div>
                         </div>
@@ -530,7 +420,7 @@ export default function Home() {
 
                     {/* Mass Schedule */}
                     <motion.div
-                      className="bg-[#f8f4ef] p-6 rounded-2xl border border-[#A67C52]/20"
+                      className="h-full bg-[#f8f4ef] p-6 rounded-[20px] border border-[#A67C52]/20"
                       initial={{ opacity: 0, x: 30 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -544,16 +434,16 @@ export default function Home() {
                       </div>
                       <div className="space-y-3">
                         <div>
-                          <p className="text-sm font-medium text-[#A67C52] mb-1">Sunday Mass Time</p>
+                          <p className="text-sm font-medium text-[#7A5C36] mb-1">Sunday Mass Time</p>
                           <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4 text-[#A67C52]" />
-                            <p className="text-gray-700 text-lg font-medium">{massSettings.mass_time}</p>
+                            <Calendar className="w-4 h-4 text-[#7A5C36]" />
+                            <p className="text-gray-700 text-lg font-medium">{formatTime(massSettings.mass_time)}</p>
                           </div>
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-[#A67C52] mb-1">Church Address</p>
+                          <p className="text-sm font-medium text-[#7A5C36] mb-1">Church Address</p>
                           <div className="flex items-start gap-2">
-                            <MapPin className="w-4 h-4 text-[#A67C52] mt-0.5 flex-shrink-0" />
+                            <MapPin className="w-4 h-4 text-[#7A5C36] mt-0.5 flex-shrink-0" />
                             <p className="text-gray-700">{massSettings.address}</p>
                           </div>
                         </div>
@@ -572,7 +462,7 @@ export default function Home() {
                 >
                   <Link href="/community">
                     <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                      <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">
+                      <Button variant="parish" size="site">
                         Learn More About Our Community
                       </Button>
                     </motion.div>
@@ -595,10 +485,10 @@ export default function Home() {
         </AnimatedSection>
 
         {/* Upcoming Events */}
-        <AnimatedSection className="py-12 bg-[#f8f4ef]">
-          <div className="container">
+        <AnimatedSection className="py-16 bg-[#f8f4ef]">
+          <div className="container mx-auto px-4 md:px-8">
             <motion.h2
-              className="text-2xl md:text-3xl font-semibold text-gray-800 mb-10 text-center"
+              className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-10 text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -652,7 +542,7 @@ export default function Home() {
             >
               <Link href="/events">
                 <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                  <Button className="bg-[#c49a6c] hover:bg-[#b38a5c] text-white">View All Events</Button>
+                  <Button variant="parish" size="site">View All Events</Button>
                 </motion.div>
               </Link>
             </motion.div>
@@ -661,7 +551,7 @@ export default function Home() {
 
         {/* News & Blog Carousel Section */}
         <AnimatedSection className="py-16 bg-white">
-          <div className="container mx-auto px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-8">
             <motion.div
               className="text-center mb-12"
               initial={{ opacity: 0, y: 30 }}
@@ -677,11 +567,11 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 <div className="w-12 h-px bg-[#A67C52]"></div>
-                <span className="text-[#A67C52] text-sm font-medium tracking-wide">Latest News</span>
+                <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Latest News</span>
                 <div className="w-12 h-px bg-[#A67C52]"></div>
               </motion.div>
               <motion.h2
-                className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 leading-tight mb-4"
+                className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -735,7 +625,7 @@ export default function Home() {
             >
               <Link href="/news">
                 <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                  <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-8 py-3 text-sm font-medium tracking-wide rounded-lg">
+                  <Button variant="parish" size="site">
                     View All News
                   </Button>
                 </motion.div>

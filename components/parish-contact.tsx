@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { formatTime } from "@/lib/utils"
 import { type MassSettings, massService } from "@/lib/api/mass"
 
 /** Contact details from Admin > Settings, so they are changed in one place. */
@@ -31,7 +32,7 @@ export function ParishContact() {
     },
     settings?.mass_time && {
       title: "Sunday Holy Mass",
-      body: <p className="text-gray-600 leading-relaxed">{settings.mass_time}</p>,
+      body: <p className="text-gray-600 leading-relaxed">{formatTime(settings.mass_time)}</p>,
     },
     settings?.email && {
       title: "Email",
@@ -46,7 +47,7 @@ export function ParishContact() {
   return (
     <div className="grid gap-8 md:grid-cols-3">
       {items.map((item) => (
-        <div key={item.title} className="rounded-lg bg-[#F5F1EB] p-8 text-center">
+        <div key={item.title} className="rounded-[20px] bg-[#F5F1EB] p-8 text-center">
           <h2 className="mb-3 text-xl font-semibold text-gray-800">{item.title}</h2>
           {item.body}
         </div>

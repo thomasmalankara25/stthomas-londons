@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { PageHero } from "@/components/page-hero"
 import { Button } from "@/components/ui/button"
 import { MobileMenu } from "@/components/mobile-menu"
 
@@ -11,37 +12,12 @@ export default function Community() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative bg-[#a67c52] py-16 md:py-24 overflow-hidden">
-          {/* Overlay pattern on the right side */}
-          <div className="absolute top-0 right-0 w-1/2 h-full opacity-20">
-            <Image
-              src="/images/lines-overlay-pattern.png"
-              alt=""
-              fill
-              className="object-cover object-center"
-              style={{ mixBlendMode: "overlay" }}
-            />
-          </div>
-
-          <div className="container mx-auto px-4 md:px-8 relative z-10">
-            <div className="text-center mb-12">
-              <div className="flex items-center justify-center gap-4 mb-6">
-                <div className="w-12 h-px bg-white/60"></div>
-                <span className="text-white/90 text-sm font-medium tracking-wide">Our Community</span>
-                <div className="w-12 h-px bg-white/60"></div>
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                Community Life
-              </h1>
-              <p className="text-white/90 text-lg max-w-4xl mx-auto leading-relaxed">
-                Welcome to Our Church, where we are dedicated to fostering a vibrant and nurturing environment for our
-                members to flourish spiritually and forge meaningful connections within their faith community. Explore
-                the array of activities and events we have in store for you, designed to enrich your journey of faith
-                and fellowship. Join us as we embark on this inspiring and uplifting path together.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          page="community"
+          label="Our Community"
+          title="Community Life"
+          text="Welcome to Our Church, where we are dedicated to fostering a vibrant and nurturing environment for our members to flourish spiritually and forge meaningful connections within their faith community. Explore the array of activities and events we have in store for you, designed to enrich your journey of faith and fellowship. Join us as we embark on this inspiring and uplifting path together."
+        />
 
         {/* Holy Mass Section */}
         <section className="py-16 bg-white">
@@ -59,9 +35,9 @@ export default function Community() {
               <div className="space-y-6">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-px bg-[#A67C52]"></div>
-                  <span className="text-[#A67C52] text-sm font-medium tracking-wide">Worship</span>
+                  <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Worship</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">Holy Mass</h2>
+                <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight">Holy Mass</h2>
                 <p className="text-gray-600 leading-relaxed">
                   Join us every Sunday as we come together to attend the Holy Mass. Our dedicated priest celebrates the
                   Malankara Catholic liturgy according to the liturgical calendar. During special occasions like Easter
@@ -80,9 +56,9 @@ export default function Community() {
               <div className="space-y-6 order-2 lg:order-1">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-px bg-[#A67C52]"></div>
-                  <span className="text-[#A67C52] text-sm font-medium tracking-wide">Education</span>
+                  <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Education</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">Catechism</h2>
+                <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight">Catechism</h2>
                 <p className="text-gray-600 leading-relaxed">
                   We offer comprehensive catechism classes based on the academic syllabus of the Malankara Catholic
                   Diocese. Children have the opportunity to learn about the Christian faith and teachings of the Bible
@@ -118,9 +94,9 @@ export default function Community() {
               <div className="space-y-6">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-px bg-[#A67C52]"></div>
-                  <span className="text-[#A67C52] text-sm font-medium tracking-wide">Fellowship</span>
+                  <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Fellowship</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">Prayer Meetings</h2>
+                <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight">Prayer Meetings</h2>
                 <p className="text-gray-600 leading-relaxed">
                   Our monthly prayer meetings provide a space for spiritual reflection and community bonding. We engage
                   in various activities such as Rosary prayers, Bible readings, reflections, songs, and prayers,
@@ -138,9 +114,9 @@ export default function Community() {
               <div className="space-y-6 order-2 lg:order-1">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-px bg-[#A67C52]"></div>
-                  <span className="text-[#A67C52] text-sm font-medium tracking-wide">Youth Ministry</span>
+                  <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Youth Ministry</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
+                <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight">
                   Malankara Catholic Youth Movement (MCYM)
                 </h2>
                 <p className="text-gray-600 leading-relaxed">
@@ -178,9 +154,9 @@ export default function Community() {
               <div className="space-y-6">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-px bg-[#A67C52]"></div>
-                  <span className="text-[#A67C52] text-sm font-medium tracking-wide">Women's Ministry</span>
+                  <span className="text-[#7A5C36] text-sm font-medium tracking-wide">Women's Ministry</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">Mothers Forum</h2>
+                <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight">Mothers Forum</h2>
                 <p className="text-gray-600 leading-relaxed">
                   With over 40 dedicated members, our Mothers Forum plays an integral role in the church's day-to-day
                   operations. From organizing refreshments to hosting seminars and workshops, they foster a sense of
@@ -195,7 +171,7 @@ export default function Community() {
         <section className="py-16 bg-[#F5F1EB]">
           <div className="container mx-auto px-4 md:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight mb-6">
+              <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-800 leading-tight mb-6">
                 Community Activities & Events
               </h2>
               <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
@@ -319,20 +295,20 @@ export default function Community() {
             </video>
           </div>
           <div className="container relative z-10">
-            <h2 className="mb-6 text-2xl font-semibold text-white md:text-4xl">Join Our Community</h2>
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-white md:text-[2.5rem]">Join Our Community</h2>
             <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-300">
               Be part of our growing church family and experience the joy of fellowship, spiritual growth, and service.
             </p>
             <div className="flex justify-center gap-4">
               <Link href="/register">
-                <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm">
+                <Button variant="parish" size="site">
                   REGISTER NOW
                 </Button>
               </Link>
               {/* Donate Button - Temporarily Hidden */}
               {/* <Button
                 variant="outline"
-                className="text-[#a67c52] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
+                className="text-[#7A5C36] border-white hover:bg-white/20 px-6 py-2.5 text-sm font-medium tracking-wide rounded-sm bg-transparent"
               >
                 DONATE FUND
               </Button> */}
