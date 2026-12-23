@@ -1,17 +1,15 @@
 "use client"
 
 import { parseLocalDate } from "@/lib/utils"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import { PageHero } from "@/components/page-hero"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Calendar, Camera, ArrowRight, Filter } from "lucide-react"
 import { supabase } from "@/lib/supabase"
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/footer"
+import { AlbumViewer } from "@/components/album-viewer"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 interface Album {
@@ -30,6 +28,45 @@ export default function GalleryPage() {
   const [filteredAlbums, setFilteredAlbums] = useState<Album[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
+  const [openId, setOpenId] = useState<string | null>(null)
+  const openedHere = useRef(false)
+
+  // The address carries the open album, so it can be shared and the Back button closes it.
+  useEffect(() => {
+    const read = () => {
+      const id = new URLSearchParams(window.location.search).get("album")
+      if (!id) openedHere.current = false
+      setOpenId(id)
+    }
+    read()
+    window.addEventListener("popstate", read)
+    return () => window.removeEventListener("popstate", read)
+  }, [])
+
+  const openAlbum = (id: string) => {
+    window.history.pushState(null, "", `/gallery?album=${id}`)
+    openedHere.current = true
+    setOpenId(String(id))
+  }
+
+  const closeAlbum = useCallback(() => {
+    if (openedHere.current) {
+      window.history.back()
+    } else {
+      window.history.replaceState(null, "", "/gallery")
+      setOpenId(null)
+    }
+  }, [])
+
+  // A link to an album that is no longer there simply shows the gallery.
+  useEffect(() => {
+    if (openId && !isLoading && albums.length > 0 && !albums.some((album) => String(album.id) === openId)) {
+      window.history.replaceState(null, "", "/gallery")
+      setOpenId(null)
+    }
+  }, [openId, isLoading, albums])
+
+  const openedAlbum = openId ? albums.find((album) => String(album.id) === openId) : undefined
 
   useEffect(() => {
     loadAlbums()
@@ -164,7 +201,10 @@ export default function GalleryPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredAlbums.map((album) => (
                 <Card key={album.id} className="group overflow-hidden rounded-[20px] hover:shadow-lg transition-shadow duration-300">
-                  <div className="relative h-64 bg-gray-100 overflow-hidden">
+                  <div
+                    className="relative h-64 bg-gray-100 overflow-hidden cursor-pointer"
+                    onClick={() => openAlbum(album.id)}
+                  >
                     {album.image_url ? (
                       <Image 
                         src={album.image_url} 
@@ -179,7 +219,7 @@ export default function GalleryPage() {
                     )}
                     <div className="absolute top-4 right-4">
                       <Badge className="bg-black/70 text-white backdrop-blur-sm">
-                        {album.image_count || 0} photos
+                        {album.image_count || 0} {album.image_count === 1 ? "photo" : "photos"}
                       </Badge>
                     </div>
                     {album.category && (
@@ -205,12 +245,17 @@ export default function GalleryPage() {
                     <p className="text-gray-600 line-clamp-3 mb-4">
                       {album.description}
                     </p>
-                    <Link href={`/gallery/${album.id}`}>
-                      <Button variant="parish" size="site" className="w-full">
-                        View Album
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                      </Button>
-                    </Link>
+                    <Button
+                      variant="parish"
+                      size="site"
+                      className="w-full"
+                      onClick={() => openAlbum(album.id)}
+                      aria-haspopup="dialog"
+                      aria-label={`View album: ${album.title}`}
+                    >
+                      View Album
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
                   </CardContent>
                 </Card>
               ))}
@@ -221,7 +266,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-   
+      {openedAlbum && <AlbumViewer key={openedAlbum.id} album={openedAlbum} onClose={closeAlbum} />}
     </div>
   )
 }

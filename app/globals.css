@@ -369,3 +369,18 @@ main {
   .home-hero-camera, .home-hero-line, .home-hero-rise, .home-hero-word { animation: none; }
   .home-hero-bar, .home-hero-sweep { display: none; }
 }
+
+/* Album viewer over the Gallery page */
+.album-viewer-fade {
+  animation: album-viewer-in 0.35s ease-out;
+}
+@keyframes album-viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-viewer-fade {
+    animation: none;
+  }
+}

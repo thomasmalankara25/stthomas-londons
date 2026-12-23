@@ -20,6 +20,7 @@ import { supabase } from "@/lib/supabase"
 import { toast } from "sonner"
 import { authService } from "@/lib/auth"
 import { uploadFileToS3 } from "@/lib/s3-upload"
+import { shrinkImage } from "@/lib/shrink-image"
 
 interface Album {
   id: string
@@ -141,7 +142,7 @@ export default function AdminAlbumsPage() {
   }
 
   const uploadImageToS3 = async (file: File): Promise<string> => {
-    const result = await uploadFileToS3(file)
+    const result = await uploadFileToS3(await shrinkImage(file))
     if (!result.success || !result.s3Url) {
       throw new Error(result.error || 'Failed to upload image')
     }

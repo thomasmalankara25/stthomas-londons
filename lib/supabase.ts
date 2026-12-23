@@ -24,6 +24,8 @@ export interface News {
   published: boolean
   status?: string
   published_at?: string
+  /** Last day the article counts as current, as YYYY-MM-DD. */
+  show_until?: string | null
   created_at: string
   updated_at: string
   created_by: number
@@ -35,6 +37,8 @@ export interface Event {
   description: string
   event_date: string
   date?: string
+  /** Last day of an event lasting several days, as YYYY-MM-DD. */
+  end_date?: string | null
   time?: string
   location: string
   image_url?: string

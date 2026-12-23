@@ -133,22 +133,75 @@ export function parishToday(now: Date = new Date()): string {
   }).format(now)
 }
 
+const isoDay = (value: string | null | undefined) => {
+  const day = (value || "").slice(0, 10)
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : ""
+}
+
+interface EventDates {
+  date?: string
+  event_date?: string
+  end_date?: string | null
+}
+
+/** First and last day of an event as YYYY-MM-DD. A one-day event has the same day twice. */
+export function eventDays(event: EventDates): { first: string; last: string } {
+  const first = isoDay(event.event_date || event.date)
+  const last = isoDay(event.end_date)
+  return { first, last: last > first ? last : first }
+}
+
 /**
  * Splits events into those still to come (soonest first) and the rest (newest
- * first). An event without a usable date is never called upcoming.
+ * first). An event lasting several days counts as upcoming until its last day.
+ * An event without a usable date is never called upcoming.
  */
-export function splitEventsByDate<T extends { date?: string; event_date?: string }>(
+export function splitEventsByDate<T extends EventDates>(
   events: T[],
   today: string = parishToday(),
 ): { upcoming: T[]; past: T[] } {
-  const day = (event: T) => {
-    const value = (event.event_date || event.date || "").slice(0, 10)
-    return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : ""
-  }
+  const first = (event: T) => eventDays(event).first
+  const isPast = (event: T) => eventDays(event).last < today
   return {
-    upcoming: events.filter((e) => day(e) >= today).sort((a, b) => day(a).localeCompare(day(b))),
-    past: events.filter((e) => day(e) < today).sort((a, b) => day(b).localeCompare(day(a))),
+    upcoming: events.filter((e) => !isPast(e)).sort((a, b) => first(a).localeCompare(first(b))),
+    past: events.filter(isPast).sort((a, b) => first(b).localeCompare(first(a))),
   }
+}
+
+/** "December 24, 2026", or "June 28 – July 5, 2026" for an event lasting several days. */
+export function formatEventDates(event: EventDates, options: { weekday?: "long"; month?: "long" | "short" } = {}): string {
+  const { first, last } = eventDays(event)
+  if (!first && !last) return event.event_date || event.date || ""
+  const start = first || last
+  const show = (day: string, year: boolean) =>
+    parseLocalDate(day).toLocaleDateString("en-US", {
+      month: "long",
+      ...options,
+      day: "numeric",
+      ...(year && { year: "numeric" }),
+    })
+  if (start === last) return show(last, true)
+  if (!options.weekday && start.slice(0, 7) === last.slice(0, 7)) {
+    return `${show(start, false)} – ${Number(last.slice(8))}, ${last.slice(0, 4)}`
+  }
+  return `${show(start, start.slice(0, 4) !== last.slice(0, 4))} – ${show(last, true)}`
+}
+
+/** News without a "show until" date counts as current for this many days. */
+export const NEWS_CURRENT_DAYS = 60
+
+/** Splits news, keeping its order, into current articles and earlier ones. */
+export function splitNewsByDate<T extends { show_until?: string | null; published_at?: string; created_at: string }>(
+  news: T[],
+  now: Date = new Date(),
+): { current: T[]; earlier: T[] } {
+  const today = parishToday(now)
+  const oldest = parishToday(new Date(now.getTime() - NEWS_CURRENT_DAYS * 86_400_000))
+  const isCurrent = (article: T) => {
+    const until = isoDay(article.show_until)
+    return until ? until >= today : parishToday(new Date(article.published_at || article.created_at)) >= oldest
+  }
+  return { current: news.filter(isCurrent), earlier: news.filter((article) => !isCurrent(article)) }
 }
 
 /** JavaScript reads a bare YYYY-MM-DD as UTC, which shows the day before in Ontario. */

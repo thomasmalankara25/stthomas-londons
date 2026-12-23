@@ -12,6 +12,13 @@ import { MobileMenu } from "@/components/mobile-menu"
 import { newsService } from "@/lib/api/news"
 import type { News } from "@/lib/supabase"
 
+/** The words of a formatted text, to compare two of them. */
+const plainText = (html: string | undefined) =>
+  (html || "")
+    .replace(/<[^>]*>|&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+
 export default function NewsArticle() {
   const params = useParams<{ id: string }>()
   const [article, setArticle] = useState<News | null>(null)
@@ -121,6 +128,11 @@ export default function NewsArticle() {
     )
   }
 
+  const intro = plainText(article.description)
+  const body = plainText(article.content)
+  const introSaysItAll = Boolean(intro) && intro.startsWith(body)
+  const hasOwnIntro = Boolean(intro) && !introSaysItAll && !body.startsWith(intro.replace(/(\.\.\.|…)$/, ""))
+
   return (
     <div className="min-h-screen bg-[#f8f4ef]">
       {/* Header */}
@@ -182,24 +194,12 @@ export default function NewsArticle() {
                   </div>
                 </div>
 
-                {/* News Description */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-gray-800">Description</h3>
-                  <div 
-                    className="rich-text-content text-gray-600 leading-relaxed"
+                {/* A short introduction, unless the article starts with the same words */}
+                {hasOwnIntro && (
+                  <div
+                    className="rich-text-content mb-6 text-lg leading-relaxed text-gray-600"
                     dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.description || '') }}
                   />
-                </div>
-
-                {/* Full Content */}
-                {article.content && (
-                  <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-gray-800">Full Content</h3>
-                    <div 
-                      className="rich-text-content text-gray-600 leading-relaxed"
-                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.content) }}
-                    />
-                  </div>
                 )}
 
                 {/* Share Buttons */}
@@ -253,7 +253,7 @@ export default function NewsArticle() {
               <div className="prose prose-lg max-w-none mb-12">
               <div 
                     className="rich-text-content text-gray-600 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.content || '') }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml((introSaysItAll ? article.description : article.content) || '') }}
                   />
                
               </div>

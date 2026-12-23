@@ -7,7 +7,7 @@ import { useState, useEffect } from "react"
 import Image from "next/image"
 import { useParams } from "next/navigation"
 import Link from "next/link"
-import { formatTime } from "@/lib/utils"
+import { formatEventDates, formatTime } from "@/lib/utils"
 import { ArrowLeft, Calendar, Clock, MapPin, Users, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -219,7 +219,7 @@ export default function EventRegistration() {
                     {event.date && (
                     <div className="flex items-center gap-2 text-gray-600">
                       <Calendar className="w-4 h-4 text-[#7A5C36]" />
-                      <span className="text-sm">{(event.date)}</span>
+                      <span className="text-sm">{formatEventDates(event)}</span>
                     </div>
                     )}
                     {event.time && (

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { MobileMenu } from "@/components/mobile-menu"
 import { eventsService } from "@/lib/api/events"
 import type { Event } from "@/lib/supabase"
-import { formatDateForDisplay, formatTime, splitEventsByDate } from "@/lib/utils"
+import { formatEventDates, formatTime, splitEventsByDate } from "@/lib/utils"
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Event[]>([])
@@ -32,10 +32,6 @@ export default function EventsPage() {
     } finally {
       setIsLoading(false)
     }
-  }
-
-  const formatDate = (dateString: string) => {
-    return formatDateForDisplay(dateString)
   }
 
   const { upcoming, past } = splitEventsByDate(events)
@@ -64,7 +60,7 @@ export default function EventsPage() {
                       {event.date && (
                         <div className="flex items-center gap-2">
                           <Calendar className="h-4 w-4 text-[#7A5C36]" />
-                          <span className="text-sm">{formatDate(event.date || event.event_date)}</span>
+                          <span className="text-sm">{formatEventDates(event)}</span>
                         </div>
                       )}
                       {event.time && (

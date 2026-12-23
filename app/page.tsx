@@ -12,7 +12,7 @@ import { eventsService } from "@/lib/api/events"
 import type { Event } from "@/lib/supabase"
 import { massService } from "@/lib/api/mass"
 import type { MassSettings } from "@/lib/supabase"
-import { formatDateForDisplay, formatTime, splitEventsByDate } from "@/lib/utils"
+import { formatDateForDisplay, formatTime, splitEventsByDate, splitNewsByDate } from "@/lib/utils"
 import { motion } from "framer-motion"
 import { AnimatedWrapper } from "@/components/animated-wrapper"
 import { AnimatedSection } from "@/components/animated-section"
@@ -54,8 +54,8 @@ export default function Home() {
         massService.getSettings()
       ])
 
-      // Get all news articles for the carousel
-      setLatestNews(newsData)
+      // Current news only; earlier articles stay on the News page
+      setLatestNews(splitNewsByDate(newsData).current)
       // Get all upcoming events
       setUpcomingEvents(splitEventsByDate(eventsData).upcoming)
       // Get mass settings

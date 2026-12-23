@@ -7,21 +7,15 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { newsService } from "@/lib/api/news"
 import type { News } from "@/lib/supabase"
 import Image from "next/image"
 import Link from "next/link"
 
-export function NewsCarousel() {
-  const [news, setNews] = useState<News[]>([])
+export function NewsCarousel({ news: allNews }: { news: News[] }) {
+  const news = allNews.slice(0, 9)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [itemsPerView, setItemsPerView] = useState(3)
-  const [isLoading, setIsLoading] = useState(true)
   const [isAnimating, setIsAnimating] = useState(false)
-
-  useEffect(() => {
-    loadNews()
-  }, [])
 
   useEffect(() => {
     const handleResize = () => {
@@ -39,18 +33,6 @@ export function NewsCarousel() {
     window.addEventListener("resize", handleResize)
     return () => window.removeEventListener("resize", handleResize)
   }, [])
-
-  const loadNews = async () => {
-    try {
-      setIsLoading(true)
-      const data = await newsService.getPublished()
-      setNews(data.slice(0, 9)) // Limit to 9 items for better performance
-    } catch (error) {
-      console.error("Error loading news:", error)
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   const maxIndex = Math.max(0, news.length - itemsPerView)
 
@@ -94,18 +76,10 @@ export function NewsCarousel() {
     return colors[category as keyof typeof colors] || "bg-gray-100 text-gray-800"
   }
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#A67C52]"></div>
-      </div>
-    )
-  }
-
   if (news.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500">No news articles available at the moment.</p>
+        <p className="text-gray-500">No new announcements at the moment. Earlier news is on the News page.</p>
       </div>
     )
   }
@@ -142,7 +116,9 @@ export function NewsCarousel() {
       <div className="overflow-hidden">
         <div className={news.length > itemsPerView ? "px-12" : "-mx-3"}>
           <motion.div
-            className="flex transition-transform duration-500 ease-in-out"
+            className={`flex transition-transform duration-500 ease-in-out ${
+              news.length < itemsPerView ? "justify-center" : ""
+            }`}
             style={{
               transform: `translateX(-${(currentIndex * 100) / itemsPerView}%)`,
             }}
