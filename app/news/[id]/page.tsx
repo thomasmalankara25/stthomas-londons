@@ -12,12 +12,22 @@ import { MobileMenu } from "@/components/mobile-menu"
 import { newsService } from "@/lib/api/news"
 import type { News } from "@/lib/supabase"
 
-/** The words of a formatted text, to compare two of them. */
-const plainText = (html: string | undefined) =>
+/** The words of a formatted text, without layout, punctuation or emoji. */
+const wordsOf = (html: string | undefined) =>
   (html || "")
-    .replace(/<[^>]*>|&nbsp;/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
+    .replace(/<[^>]*>|&[a-z#0-9]+;/gi, " ")
+    .toLowerCase()
+    .match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
+
+/** True when nearly all of a text, taken three words at a time, is also in the other one. */
+const isRepeatedIn = (part: string[], whole: string[]) => {
+  const size = Math.min(3, part.length)
+  const groups = (words: string[]) =>
+    Array.from({ length: Math.max(0, words.length - size + 1) }, (_, i) => words.slice(i, i + size).join(" "))
+  const known = new Set(groups(whole))
+  const own = groups(part)
+  return own.filter((group) => known.has(group)).length >= own.length * 0.8
+}
 
 export default function NewsArticle() {
   const params = useParams<{ id: string }>()
@@ -128,10 +138,11 @@ export default function NewsArticle() {
     )
   }
 
-  const intro = plainText(article.description)
-  const body = plainText(article.content)
-  const introSaysItAll = Boolean(intro) && intro.startsWith(body)
-  const hasOwnIntro = Boolean(intro) && !introSaysItAll && !body.startsWith(intro.replace(/(\.\.\.|…)$/, ""))
+  const intro = wordsOf(article.description)
+  const body = wordsOf(article.content)
+  // Many introductions are a shortened copy of the article. Each text is shown once.
+  const introSaysItAll = intro.length >= body.length && isRepeatedIn(body, intro)
+  const hasOwnIntro = intro.length > 0 && !introSaysItAll && !isRepeatedIn(intro, body)
 
   return (
     <div className="min-h-screen bg-[#f8f4ef]">
