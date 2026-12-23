@@ -3,7 +3,7 @@
 import { csvCell, parseLocalDate } from "@/lib/utils"
 import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
-import Image from "next/image"
+import { SiteLogos } from "@/components/site-logos"
 import Link from "next/link"
 import { ArrowLeft, Calendar, Users, Download, Eye, Search, Filter } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -137,20 +137,14 @@ export default function RegistrationsPage() {
       <div className="min-h-screen bg-[#f8f4ef]">
         {/* Header */}
         <header className="bg-white shadow-sm border-b">
-          <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
-            <div className="flex items-center gap-4">
-              <Link href="/admin" className="flex items-center gap-2 text-[#8B6F47] hover:text-[#A67C52]">
+          <div className="container mx-auto px-4 md:px-6 py-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <Link href="/admin" className="flex items-center gap-2 whitespace-nowrap text-[#8B6F47] hover:text-[#A67C52]">
                 <ArrowLeft className="w-4 h-4" />
                 <span className="font-medium">Back to Admin</span>
               </Link>
               <div className="flex items-center gap-3">
-                <Image
-                  src="/images/malankara-logo.png"
-                  alt="Malankara Catholic Church Logo"
-                  width={32}
-                  height={32}
-                  className="object-contain"
-                />
+                <SiteLogos both parishClassName="h-10 w-10" malankaraClassName="h-8 w-8" />
                 <div className="flex flex-col">
                   <div className="text-sm font-bold text-[#8B6F47] tracking-wider">St. Thomas Malankara</div>
                   <div className="text-xs text-[#8B6F47] tracking-[0.2em] font-medium">REGISTRATIONS</div>
@@ -158,7 +152,7 @@ export default function RegistrationsPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
               <Link href="/">
                 <Button
                   variant="outline"

@@ -4,7 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import Image from "next/image"
+import { SiteLogos } from "@/components/site-logos"
 import Link from "next/link"
 import { Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -56,13 +56,7 @@ export default function AdminLogin() {
         <Card className="shadow-lg">
           <CardHeader className="text-center space-y-4">
             <div className="flex justify-center">
-              <Image
-                src="/images/malankara-logo.png"
-                alt="Malankara Catholic Church Logo"
-                width={60}
-                height={60}
-                className="object-contain"
-              />
+              <SiteLogos both className="gap-3" parishClassName="h-20 w-20" malankaraClassName="h-14 w-14" />
             </div>
             <div>
               <CardTitle className="text-2xl font-bold text-[#8B6F47]">Admin Login</CardTitle>

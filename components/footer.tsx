@@ -1,6 +1,11 @@
+"use client"
+
+import { usePathname } from "next/navigation"
 import { Facebook, Instagram } from "lucide-react"
 
 export function Footer() {
+  // Both logos on Home; the parish logo alone on every other page.
+  const isHome = usePathname() === "/"
   return (
     <footer className="bg-[#2c1810] text-white">
       <div className="container mx-auto px-4 py-12 md:px-8">
@@ -16,7 +21,9 @@ export function Footer() {
                 className="h-24 w-24 shrink-0"
               />
               <div className="flex items-center gap-3">
-                <img src="/images/malankara-logo.png" alt="Malankara Logo" className="h-12 w-12 rounded-full" />
+                {isHome && (
+                  <img src="/images/malankara-logo.png" alt="Malankara Logo" className="h-12 w-12 rounded-full" />
+                )}
                 <div>
                   <h3 className="text-lg font-semibold">St. Thomas Malankara</h3>
                   <p className="text-sm text-gray-300">Catholic Church</p>

@@ -216,10 +216,10 @@ export function RichTextEditor({ value, onChange, placeholder, className }: Rich
   return (
     <div className={className}>
       <MenuBar editor={editor} />
-      <div className="border border-t-0 border-gray-300 rounded-b-md bg-white">
+      <div className="relative border border-t-0 border-gray-300 rounded-b-md bg-white">
         <EditorContent editor={editor} />
         {!value && (
-          <div className="absolute top-16 left-4 text-gray-400 pointer-events-none">
+          <div className="absolute left-4 top-4 text-gray-400 pointer-events-none">
             {placeholder || 'Start typing...'}
           </div>
         )}
