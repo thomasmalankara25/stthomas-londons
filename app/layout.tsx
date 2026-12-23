@@ -16,12 +16,12 @@ export const metadata: Metadata = {
   description,
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icons/icon-32.png", type: "image/png", sizes: "32x32" },
-      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
-      { url: "/icons/icon-512.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=2", sizes: "48x48" },
+      { url: "/icons/parish-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icons/parish-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icons/parish-512.png", type: "image/png", sizes: "512x512" },
     ],
-    apple: "/icons/apple-touch-icon.png",
+    apple: "/icons/parish-apple.png",
   },
   openGraph: {
     type: "website",
@@ -29,8 +29,9 @@ export const metadata: Metadata = {
     title: `${SITE_NAME}, London, Ontario`,
     description,
     locale: "en_CA",
-    images: ["/images/malankara-logo.png"],
+    images: [{ url: "/images/share-logo.jpg", width: 630, height: 630, type: "image/jpeg", alt: `${SITE_NAME} logo` }],
   },
+  twitter: { card: "summary" },
 }
 
 export const viewport: Viewport = { themeColor: "#A67C52" }

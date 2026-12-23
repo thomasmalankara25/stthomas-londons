@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import Image from "next/image"
+import { SiteLogos } from "@/components/site-logos"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { MobileMenu } from "@/components/mobile-menu"
@@ -59,7 +59,7 @@ export function Navigation() {
       initial="hidden"
       animate="visible"
     >
-      <div className="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+      <div className="container mx-auto px-4 md:px-8 py-3 sm:py-2.5 flex justify-between items-center">
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
@@ -67,19 +67,16 @@ export function Navigation() {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="flex items-center gap-3">
-             
-                <Image
-                  src="/images/malankara-logo.png"
-                  alt="Malankara Catholic Church Logo"
-                  width={40}
-                  height={40}
-                  className="object-contain"
-                />
-              
+            <div className="flex items-center gap-2 min-[360px]:gap-3">
+              <SiteLogos
+                both={pathname === "/"}
+                className="gap-1.5 min-[360px]:gap-2"
+                parishClassName="h-10 w-10 min-[360px]:h-12 min-[360px]:w-12 sm:h-14 sm:w-14"
+                malankaraClassName="h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 sm:h-10 sm:w-10"
+              />
               <div className="flex flex-col">
                 <motion.div
-                  className="text-lg font-bold text-[#8B6F47] tracking-wider group-hover:text-[#A67C52] transition-colors duration-200"
+                  className="whitespace-nowrap text-sm min-[360px]:text-base min-[400px]:text-lg font-bold text-[#8B6F47] tracking-wider group-hover:text-[#A67C52] transition-colors duration-200"
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.3 }}

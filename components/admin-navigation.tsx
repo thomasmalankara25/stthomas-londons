@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import Image from "next/image"
+import { SiteLogos } from "@/components/site-logos"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
@@ -73,19 +73,7 @@ export function AdminNavigation() {
         >
           <Link href="/admin" className="flex items-center gap-3 group">
             <div className="flex items-center gap-3">
-              <motion.div 
-                className="flex-shrink-0" 
-                whileHover={{ rotate: 360 }} 
-                transition={{ duration: 0.8 }}
-              >
-                <Image
-                  src="/images/malankara-logo.png"
-                  alt="Malankara Catholic Church Logo"
-                  width={32}
-                  height={32}
-                  className="object-contain"
-                />
-              </motion.div>
+              <SiteLogos both parishClassName="h-10 w-10" malankaraClassName="h-8 w-8" />
               <div className="flex flex-col">
                 <motion.div
                   className="text-sm font-bold text-white tracking-wider group-hover:text-gray-300 transition-colors duration-200"

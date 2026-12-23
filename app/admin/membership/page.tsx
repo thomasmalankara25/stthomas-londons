@@ -4,6 +4,7 @@ import { csvCell, parseLocalDate } from "@/lib/utils"
 import { useState, useEffect } from "react"
 import { Calendar, Phone, Users, Eye, Check, X, User, MapPin, Clock, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SiteLogos } from "@/components/site-logos"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { AdminAuthGuard } from "@/components/admin-auth-guard"
@@ -181,12 +182,15 @@ export default function MembershipRegistrationsPage() {
         {/* Header */}
         <header className="bg-white shadow-sm border-b">
           <div className="container mx-auto px-4 md:px-6 py-4">
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+              <div className="flex items-center gap-4">
+                <SiteLogos both parishClassName="h-12 w-12" malankaraClassName="h-9 w-9" />
+                <div>
                 <h1 className="text-2xl font-bold text-gray-800">Membership Registrations</h1>
                 <p className="text-gray-600">Manage church membership applications</p>
+                </div>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <Button
                   onClick={exportToExcel}
                   className="bg-[#A67C52] hover:bg-[#8B6F47] text-white"

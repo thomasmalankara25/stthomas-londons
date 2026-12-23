@@ -2,13 +2,15 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import Image from "next/image"
+import { usePathname } from "next/navigation"
+import { SiteLogos } from "@/components/site-logos"
 import { Button } from "@/components/ui/button"
 import { X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { mobileMenuVariants, mobileMenuItemVariants, buttonVariants } from "@/lib/animations"
 
 export function MobileMenu() {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
 
   // Close menu when screen size changes to desktop
@@ -82,7 +84,7 @@ export function MobileMenu() {
               onClick={(e) => e.stopPropagation()}
             >
               <motion.div className="flex justify-between items-center mb-8" variants={mobileMenuItemVariants}>
-                <div className="flex flex-col items-center">
+                <div className="flex flex-col items-center text-center">
                   <motion.div
                     className="text-lg font-bold text-[#8B6F47] tracking-wider"
                     initial={{ scale: 0.8, opacity: 0 }}
@@ -106,15 +108,7 @@ export function MobileMenu() {
                     transition={{ delay: 0.4, duration: 0.4 }}
                   >
                     <div className="w-6 h-px bg-[#8B6F47]"></div>
-                    <div className="mx-1">
-                      <Image
-                        src="/images/malankara-logo.png"
-                        alt="Malankara Catholic Church Logo"
-                        width={20}
-                        height={20}
-                        className="object-contain"
-                      />
-                    </div>
+                    <SiteLogos both={pathname === "/"} className="mx-2" parishClassName="h-11 w-11" malankaraClassName="h-8 w-8" />
                     <div className="w-6 h-px bg-[#8B6F47]"></div>
                   </motion.div>
                 </div>

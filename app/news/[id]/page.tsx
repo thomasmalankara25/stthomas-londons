@@ -3,6 +3,7 @@
 import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { SiteLogos } from "@/components/site-logos"
 import { useParams } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft, Calendar, User, Facebook, X, Mail } from "lucide-react"
@@ -95,13 +96,7 @@ export default function NewsArticle() {
         <header className="sticky top-0 z-50 bg-white shadow-sm">
           <div className="container mx-auto flex items-center justify-between px-4 py-4 md:px-6">
             <Link href="/" className="flex items-center gap-3">
-              <Image
-                src="/images/malankara-logo.png"
-                alt="Malankara Catholic Church logo"
-                width={40}
-                height={40}
-                className="object-contain"
-              />
+              <SiteLogos both={false} parishClassName="h-12 w-12" />
               <div className="flex flex-col">
                 <span className="text-lg font-bold tracking-wider text-[#8B6F47]">St. Thomas Malankara</span>
                 <span className="text-xs font-medium tracking-[0.2em] text-[#8B6F47]">CATHOLIC CHURCH</span>
