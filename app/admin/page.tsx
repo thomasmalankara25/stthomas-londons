@@ -3,10 +3,11 @@
 import { parseLocalDate } from "@/lib/utils"
 import { sanitizeHtml } from "@/lib/sanitize"
 import { useState, useEffect } from "react"
+import { toast } from "sonner"
 import Image from "next/image"
 import { SiteLogos } from "@/components/site-logos"
 import Link from "next/link"
-import { Calendar, MapPin, Plus, Edit, Trash2, Eye, Users } from "lucide-react"
+import { Calendar, MapPin, Plus, Edit, Trash2, Eye, EyeOff, ExternalLink, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -27,6 +28,7 @@ export default function AdminPanel() {
   const [activeTab, setActiveTab] = useState("overview")
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
+  const [changing, setChanging] = useState("") // the item being hidden or shown
   const [totalMemberships, setTotalMemberships] = useState(0)
   
   // Mass settings state
@@ -111,6 +113,34 @@ export default function AdminPanel() {
     }
   }
 
+  const toggleNews = async (item: News) => {
+    const hide = item.status !== "hidden"
+    setChanging(`news-${item.id}`)
+    try {
+      const saved = await newsService.setHidden(item.id, hide)
+      setNews((list) => list.map((n) => (n.id === saved.id ? saved : n)))
+      toast.success(hide ? "Article hidden from the website" : "Article shown on the website")
+    } catch {
+      toast.error("That did not save. Please try again.")
+    } finally {
+      setChanging("")
+    }
+  }
+
+  const toggleEvent = async (item: Event) => {
+    const hide = item.status !== "hidden"
+    setChanging(`event-${item.id}`)
+    try {
+      const saved = await eventsService.setHidden(item.id, hide)
+      setEvents((list) => list.map((e) => (e.id === saved.id ? saved : e)))
+      toast.success(hide ? "Event hidden from the website" : "Event shown on the website")
+    } catch {
+      toast.error("That did not save. Please try again.")
+    } finally {
+      setChanging("")
+    }
+  }
+
   const handleLogout = async () => {
     await authService.logout()
     window.location.href = "/admin/login"
@@ -138,6 +168,8 @@ export default function AdminPanel() {
         return <Badge className="bg-green-100 text-green-800">Published</Badge>
       case "draft":
         return <Badge className="bg-yellow-100 text-yellow-800">Draft</Badge>
+      case "hidden":
+        return <Badge className="bg-gray-200 text-gray-800">Hidden</Badge>
       default:
         return <Badge className="bg-gray-100 text-gray-800">{status}</Badge>
     }
@@ -437,7 +469,7 @@ export default function AdminPanel() {
               <div className="flex justify-between items-center">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-800">News Management</h2>
-                  <p className="text-gray-600">Create and manage news articles</p>
+                  <p className="text-gray-600">Create and manage news articles. Hidden articles are not shown on the website.</p>
                 </div>
                 <Link href="/admin/news/new">
                   <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">
@@ -474,7 +506,7 @@ export default function AdminPanel() {
                         </thead>
                         <tbody>
                           {news.map((item) => (
-                            <tr key={item.id} className="border-t">
+                            <tr key={item.id} className={`border-t ${item.status === "hidden" ? "bg-gray-50" : ""}`}>
                               <td className="p-4">
                                 <div className="flex items-center gap-3">
                                   <div className="w-12 h-12 bg-gray-200 rounded-lg overflow-hidden">
@@ -503,16 +535,34 @@ export default function AdminPanel() {
                               <td className="p-4">{getStatusBadge(item.status)}</td>
                               <td className="p-4">
                                 <div className="flex items-center gap-2">
-                                  <Link href={`/news/${item.id}`} target="_blank">
-                                    <Button variant="ghost" size="sm" title="View Article">
-                                      <Eye className="w-4 h-4" />
-                                    </Button>
-                                  </Link>
+                                  {item.status === "published" && (
+                                    <Link href={`/news/${item.id}`} target="_blank">
+                                      <Button variant="ghost" size="sm" title="View Article">
+                                        <ExternalLink className="w-4 h-4" />
+                                      </Button>
+                                    </Link>
+                                  )}
                                   <Link href={`/admin/news/${item.id}/edit`}>
                                     <Button variant="ghost" size="sm" title="Edit Article">
                                       <Edit className="w-4 h-4" />
                                     </Button>
                                   </Link>
+                                  {item.status !== "draft" && (
+                                    <Button
+                                      variant="outline"
+                                      size="sm"
+                                      onClick={() => toggleNews(item)}
+                                      disabled={changing === `news-${item.id}`}
+                                      title={item.status === "hidden" ? "Show on the website" : "Hide from the website"}
+                                    >
+                                      {item.status === "hidden" ? (
+                                        <Eye className="w-4 h-4 mr-1" />
+                                      ) : (
+                                        <EyeOff className="w-4 h-4 mr-1" />
+                                      )}
+                                      {item.status === "hidden" ? "Show" : "Hide"}
+                                    </Button>
+                                  )}
                                   <Button
                                     variant="ghost"
                                     size="sm"
@@ -539,7 +589,7 @@ export default function AdminPanel() {
               <div className="flex justify-between items-center">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-800">Events Management</h2>
-                  <p className="text-gray-600">Create and manage church events</p>
+                  <p className="text-gray-600">Create and manage church events. Hidden events are not shown on the website.</p>
                 </div>
                 <Link href="/admin/events/new">
                   <Button className="bg-[#A67C52] hover:bg-[#8B6F47] text-white">
@@ -576,7 +626,7 @@ export default function AdminPanel() {
                         </thead>
                         <tbody>
                           {events.map((item) => (
-                            <tr key={item.id} className="border-t">
+                            <tr key={item.id} className={`border-t ${item.status === "hidden" ? "bg-gray-50" : ""}`}>
                               <td className="p-4">
                                 <div>
                                   <p className="font-medium text-gray-800">{item.title}</p>
@@ -607,16 +657,34 @@ export default function AdminPanel() {
                               <td className="p-4">{getStatusBadge(item.status)}</td>
                               <td className="p-4">
                                 <div className="flex items-center gap-2">
-                                  <Link href={`/events`} target="_blank">
-                                    <Button variant="ghost" size="sm" title="View Events Page">
-                                      <Eye className="w-4 h-4" />
-                                    </Button>
-                                  </Link>
+                                  {item.status === "upcoming" && (
+                                    <Link href={`/events/${item.id}`} target="_blank">
+                                      <Button variant="ghost" size="sm" title="View Event">
+                                        <ExternalLink className="w-4 h-4" />
+                                      </Button>
+                                    </Link>
+                                  )}
                                   <Link href={`/admin/events/${item.id}/edit`}>
                                     <Button variant="ghost" size="sm" title="Edit Event">
                                       <Edit className="w-4 h-4" />
                                     </Button>
                                   </Link>
+                                  {item.status !== "draft" && (
+                                    <Button
+                                      variant="outline"
+                                      size="sm"
+                                      onClick={() => toggleEvent(item)}
+                                      disabled={changing === `event-${item.id}`}
+                                      title={item.status === "hidden" ? "Show on the website" : "Hide from the website"}
+                                    >
+                                      {item.status === "hidden" ? (
+                                        <Eye className="w-4 h-4 mr-1" />
+                                      ) : (
+                                        <EyeOff className="w-4 h-4 mr-1" />
+                                      )}
+                                      {item.status === "hidden" ? "Show" : "Hide"}
+                                    </Button>
+                                  )}
                                   <Button
                                     variant="ghost"
                                     size="sm"

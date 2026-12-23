@@ -61,3 +61,8 @@ In a private browser window, signed out:
 Run `5-release-1.sql` once, before the release goes live. It adds the special services
 and page pictures tables with the same protection. It is safe to run again, and the
 website keeps working if it has not been run yet: Home simply shows no highlight.
+
+## Hide button for events and news (December 2026)
+Run `6-hide.sql` once, before the update goes live. It allows the status `hidden`. Visitors
+cannot read hidden items, not even by link, because the rules in `3-lock.sql` only show
+published ones.

@@ -40,7 +40,7 @@ export interface Event {
   image_url?: string
   category?: string
   attendees?: string
-  status?: "draft" | "upcoming"
+  status?: "draft" | "upcoming" | "hidden"
   registration_required?: boolean
   max_participants?: number
   published?: boolean

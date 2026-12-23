@@ -31,7 +31,7 @@ export default function EventRegistration() {
     try {
       setIsLoading(true)
       const eventData = await eventsService.getById(Number.parseInt(params.id))
-      if (eventData) {
+      if (eventData && eventData.status === "upcoming") {
         setEvent(eventData)
       } else {
         setError("Event not found")

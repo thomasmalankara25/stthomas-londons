@@ -34,7 +34,7 @@ export default function EditNews() {
     content: "",
     category: "",
     author: "",
-    status: "draft" as "draft" | "published",
+    status: "draft" as "draft" | "published" | "hidden",
     image_url: "",
   })
 
@@ -61,7 +61,7 @@ export default function EditNews() {
           content: newsData.content || "",
           category: newsData.category || "",
           author: newsData.author || "",
-          status: (newsData.status as "draft" | "published") || "draft",
+          status: (newsData.status as "draft" | "published" | "hidden") || "draft",
           image_url: newsData.image_url || "",
         })
         if (newsData.image_url) {
@@ -122,7 +122,7 @@ export default function EditNews() {
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent, status: "draft" | "published") => {
+  const handleSubmit = async (e: React.FormEvent, status: "draft" | "published" | "hidden") => {
     e.preventDefault()
     setIsSubmitting(true)
     setUploadProgress("")
@@ -154,7 +154,7 @@ export default function EditNews() {
       }
 
       await newsService.update(finalData)
-      alert(`News ${status === "published" ? "published" : "saved as draft"} successfully!`)
+      alert(`News ${status === "published" ? "published" : status === "hidden" ? "saved and kept hidden" : "saved as draft"} successfully!`)
       router.push("/admin")
     } catch (error) {
       console.error("Error updating news:", error)
@@ -381,7 +381,7 @@ export default function EditNews() {
                     <label className="text-sm font-medium text-gray-700 mb-2 block">Status</label>
                     <div className="flex items-center gap-2">
                       <Badge variant={formData.status === "draft" ? "default" : "secondary"}>
-                        {formData.status === "draft" ? "Draft" : "Published"}
+                        {formData.status === "draft" ? "Draft" : formData.status === "hidden" ? "Hidden" : "Published"}
                       </Badge>
                     </div>
                   </div>
@@ -389,12 +389,12 @@ export default function EditNews() {
                   <div className="pt-4 space-y-2">
                     <Button
                       type="button"
-                      onClick={(e) => handleSubmit(e, "draft")}
+                      onClick={(e) => handleSubmit(e, formData.status === "hidden" ? "hidden" : "draft")}
                       variant="outline"
                       className="w-full"
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? "Saving..." : "Save as Draft"}
+                      {isSubmitting ? "Saving..." : formData.status === "hidden" ? "Save and Keep Hidden" : "Save as Draft"}
                     </Button>
                     <Button
                       type="button"

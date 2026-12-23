@@ -71,7 +71,7 @@ export default function EditEvent() {
     location: "",
     category: "",
     attendees: "",
-    status: "draft" as "draft" | "upcoming",
+    status: "draft" as "draft" | "upcoming" | "hidden",
     image_url: "",
   })
 
@@ -196,7 +196,7 @@ export default function EditEvent() {
     setFormFields(formFields.map((field) => (field.id === fieldId ? { ...field, ...updates } : field)))
   }
 
-  const handleSubmit = async (e: React.FormEvent, status: "draft" | "upcoming") => {
+  const handleSubmit = async (e: React.FormEvent, status: "draft" | "upcoming" | "hidden") => {
     e.preventDefault()
 
     if (status === "upcoming" && !/^\d{4}-\d{2}-\d{2}$/.test(formData.date || "")) {
@@ -241,7 +241,7 @@ export default function EditEvent() {
       }
 
       await eventsService.update(finalData)
-      alert(`Event ${status === "upcoming" ? "published" : "saved as draft"} successfully!`)
+      alert(`Event ${status === "upcoming" ? "published" : status === "hidden" ? "saved and kept hidden" : "saved as draft"} successfully!`)
       router.push("/admin")
     } catch (error) {
       console.error("Error updating event:", error)
@@ -731,7 +731,7 @@ export default function EditEvent() {
                     <label className="text-sm font-medium text-gray-700 mb-2 block">Status</label>
                     <div className="flex items-center gap-2">
                       <Badge variant={formData.status === "draft" ? "default" : "secondary"}>
-                        {formData.status === "draft" ? "Draft" : "Upcoming"}
+                        {formData.status === "draft" ? "Draft" : formData.status === "hidden" ? "Hidden" : "Upcoming"}
                       </Badge>
                     </div>
                   </div>
@@ -762,12 +762,12 @@ export default function EditEvent() {
                   <div className="pt-4 space-y-2">
                     <Button
                       type="button"
-                      onClick={(e) => handleSubmit(e, "draft")}
+                      onClick={(e) => handleSubmit(e, formData.status === "hidden" ? "hidden" : "draft")}
                       variant="outline"
                       className="w-full"
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? "Saving..." : "Save as Draft"}
+                      {isSubmitting ? "Saving..." : formData.status === "hidden" ? "Save and Keep Hidden" : "Save as Draft"}
                     </Button>
                     <Button
                       type="button"

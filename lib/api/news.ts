@@ -7,7 +7,7 @@ export interface CreateNewsData {
   content: string
   category: string
   author: string
-  status: "draft" | "published"
+  status: "draft" | "published" | "hidden"
   image_url?: string
 }
 
@@ -43,7 +43,7 @@ export class NewsService {
   }
 
   async getById(id: number): Promise<News | null> {
-    const { data, error } = await supabase.from("news").select("*").eq("id", id).single()
+    const { data, error } = await supabase.from("news").select("*").eq("id", id).maybeSingle()
 
     if (error) {
       console.error("Error fetching news by id:", error)
@@ -84,6 +84,23 @@ export class NewsService {
     if (error) {
       console.error("Error updating news:", error)
       throw new Error("Failed to update news")
+    }
+
+    return data
+  }
+
+  /** Hides a published article from the website, or shows it again. Its date and place in the list stay the same. */
+  async setHidden(id: number, hidden: boolean): Promise<News> {
+    const { data, error } = await supabase
+      .from("news")
+      .update({ status: hidden ? "hidden" : "published" })
+      .eq("id", id)
+      .select()
+      .single()
+
+    if (error) {
+      console.error("Error changing news visibility:", error)
+      throw new Error("Failed to change news visibility")
     }
 
     return data
