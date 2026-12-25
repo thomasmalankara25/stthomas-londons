@@ -80,7 +80,7 @@ export function Footer() {
             <h4 className="text-lg font-semibold text-[#d4af37]">Follow Us</h4>
             <div className="flex space-x-4">
               <a
-                href="https://www.facebook.com/malankara.catholics.3/"
+                href="https://www.facebook.com/profile.php?id=100081745983183"
                 className="bg-[#d4af37] p-2 rounded-full hover:bg-[#b8941f] transition-colors"
                 aria-label="Facebook"
               >
