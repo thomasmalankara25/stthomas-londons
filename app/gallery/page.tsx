@@ -7,9 +7,12 @@ import { PageHero } from "@/components/page-hero"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, Camera, ArrowRight, Filter } from "lucide-react"
+import { Calendar, Camera, ArrowRight, Filter, Play } from "lucide-react"
 import { supabase } from "@/lib/supabase"
 import { AlbumViewer } from "@/components/album-viewer"
+import { VideoGallery } from "@/components/video-gallery"
+import { VideoViewer } from "@/components/video-viewer"
+import { getShownVideos, type Video } from "@/lib/api/videos"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 interface Album {
@@ -28,45 +31,55 @@ export default function GalleryPage() {
   const [filteredAlbums, setFilteredAlbums] = useState<Album[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [videos, setVideos] = useState<Video[] | null>(null)
+  const [opened, setOpened] = useState<{ kind: "album" | "video"; id: string } | null>(null)
   const openedHere = useRef(false)
 
-  // The address carries the open album, so it can be shared and the Back button closes it.
+  // The address carries the open album or video, so it can be shared and the Back button closes it.
   useEffect(() => {
     const read = () => {
-      const id = new URLSearchParams(window.location.search).get("album")
-      if (!id) openedHere.current = false
-      setOpenId(id)
+      const query = new URLSearchParams(window.location.search)
+      const album = query.get("album")
+      const video = query.get("video")
+      if (!album && !video) openedHere.current = false
+      setOpened(album ? { kind: "album", id: album } : video ? { kind: "video", id: video } : null)
     }
     read()
     window.addEventListener("popstate", read)
     return () => window.removeEventListener("popstate", read)
   }, [])
 
-  const openAlbum = (id: string) => {
-    window.history.pushState(null, "", `/gallery?album=${id}`)
+  const open = (kind: "album" | "video", id: string | number) => {
+    window.history.pushState(null, "", `/gallery?${kind}=${id}`)
     openedHere.current = true
-    setOpenId(String(id))
+    setOpened({ kind, id: String(id) })
   }
 
-  const closeAlbum = useCallback(() => {
+  const close = useCallback(() => {
     if (openedHere.current) {
       window.history.back()
     } else {
       window.history.replaceState(null, "", "/gallery")
-      setOpenId(null)
+      setOpened(null)
     }
   }, [])
 
-  // A link to an album that is no longer there simply shows the gallery.
-  useEffect(() => {
-    if (openId && !isLoading && albums.length > 0 && !albums.some((album) => String(album.id) === openId)) {
-      window.history.replaceState(null, "", "/gallery")
-      setOpenId(null)
-    }
-  }, [openId, isLoading, albums])
+  const openedAlbum = opened?.kind === "album" ? albums.find((album) => String(album.id) === opened.id) : undefined
+  const openedVideo = opened?.kind === "video" ? videos?.find((video) => String(video.id) === opened.id) : undefined
 
-  const openedAlbum = openId ? albums.find((album) => String(album.id) === openId) : undefined
+  // A link to an album or video that is no longer there simply shows the gallery.
+  useEffect(() => {
+    if (!opened) return
+    const gone = opened.kind === "album" ? !isLoading && albums.length > 0 && !openedAlbum : videos !== null && !openedVideo
+    if (gone) {
+      window.history.replaceState(null, "", "/gallery")
+      setOpened(null)
+    }
+  }, [opened, isLoading, albums, videos, openedAlbum, openedVideo])
+
+  useEffect(() => {
+    getShownVideos().then(setVideos)
+  }, [])
 
   useEffect(() => {
     loadAlbums()
@@ -137,8 +150,24 @@ export default function GalleryPage() {
       />
 
       {/* Albums Section */}
-      <section className="py-16">
+      <section id="albums" className="scroll-mt-14 py-16">
         <div className="container mx-auto px-4 md:px-8">
+          {videos && videos.length > 0 && (
+            <nav aria-label="Gallery sections" className="mb-12 flex justify-center gap-3">
+              <Button asChild variant="parish" size="site">
+                <a href="#albums">
+                  <Camera className="mr-2 h-4 w-4" />
+                  Photos
+                </a>
+              </Button>
+              <Button asChild variant="parishOutline" size="site">
+                <a href="#videos">
+                  <Play className="mr-2 h-4 w-4" />
+                  Videos
+                </a>
+              </Button>
+            </nav>
+          )}
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-[2.5rem] font-bold text-gray-900 mb-4">
               Our Photo Albums
@@ -203,7 +232,7 @@ export default function GalleryPage() {
                 <Card key={album.id} className="group overflow-hidden rounded-[20px] hover:shadow-lg transition-shadow duration-300">
                   <div
                     className="relative h-64 bg-gray-100 overflow-hidden cursor-pointer"
-                    onClick={() => openAlbum(album.id)}
+                    onClick={() => open("album", album.id)}
                   >
                     {album.image_url ? (
                       <Image 
@@ -249,7 +278,7 @@ export default function GalleryPage() {
                       variant="parish"
                       size="site"
                       className="w-full"
-                      onClick={() => openAlbum(album.id)}
+                      onClick={() => open("album", album.id)}
                       aria-haspopup="dialog"
                       aria-label={`View album: ${album.title}`}
                     >
@@ -266,7 +295,10 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {openedAlbum && <AlbumViewer key={openedAlbum.id} album={openedAlbum} onClose={closeAlbum} />}
+      <VideoGallery videos={videos ?? []} onOpen={(video) => open("video", video.id)} />
+
+      {openedAlbum && <AlbumViewer key={openedAlbum.id} album={openedAlbum} onClose={close} />}
+      {openedVideo && <VideoViewer key={openedVideo.id} video={openedVideo} onClose={close} />}
     </div>
   )
 }

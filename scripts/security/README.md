@@ -70,3 +70,7 @@ published ones.
 ## Event end dates and earlier news (December 2026)
 Run `7-dates.sql` once, before the update goes live. It adds two empty columns:
 `events.end_date` (last day of an event) and `news.show_until`.
+
+## Video gallery (December 2026)
+Run `8-videos.sql` once, before the update goes live. It adds the table `videos`. Visitors
+read only videos that are not hidden; administrators add and change them.

@@ -15,6 +15,8 @@ const contentSecurityPolicy = [
   "media-src 'self' https:",
   "font-src 'self' data:",
   `connect-src 'self' ${supabaseOrigin} https://thomasbucket26.s3.amazonaws.com https://thomasbucket26.s3.us-east-2.amazonaws.com${isDev ? " ws:" : ""}`,
+  // Players and maps: the YouTube privacy player on Gallery, and Google Maps on Contact.
+  "frame-src https://www.youtube-nocookie.com https://www.google.com/maps",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
