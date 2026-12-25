@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { CommunityPhotos } from "@/components/community-photos"
 import { PageHero } from "@/components/page-hero"
 import { Button } from "@/components/ui/button"
 import { MobileMenu } from "@/components/mobile-menu"
@@ -24,13 +25,7 @@ export default function Community() {
           <div className="container mx-auto px-4 md:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="relative">
-                <Image
-                  src="/images/holy-mass-service.jpg"
-                  alt="Holy Mass celebration in Malankara Catholic Church with ornate iconostasis, clergy in white vestments, and congregation"
-                  width={600}
-                  height={400}
-                  className="w-full h-auto object-cover rounded-[20px] shadow-lg"
-                />
+                <CommunityPhotos section="holy-mass" />
               </div>
               <div className="space-y-6">
                 <div className="flex items-center gap-4">
@@ -66,13 +61,7 @@ export default function Community() {
                 </p>
               </div>
               <div className="relative order-1 lg:order-2">
-                <Image
-                  src="/images/catechism-children.jpg"
-                  alt="Children and young people from catechism classes gathered in the church sanctuary with teachers and parents"
-                  width={600}
-                  height={400}
-                  className="w-full h-auto object-cover rounded-[20px] shadow-lg"
-                />
+                <CommunityPhotos section="catechism" />
               </div>
             </div>
           </div>
@@ -83,13 +72,7 @@ export default function Community() {
           <div className="container mx-auto px-4 md:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="relative">
-                <Image
-                  src="/images/prayer-meeting.jpg"
-                  alt="Community prayer meeting with priest in traditional vestments leading a group of parishioners in an intimate gathering"
-                  width={600}
-                  height={400}
-                  className="w-full h-auto object-cover rounded-[20px] shadow-lg"
-                />
+                <CommunityPhotos section="prayer-meetings" />
               </div>
               <div className="space-y-6">
                 <div className="flex items-center gap-4">
@@ -126,13 +109,7 @@ export default function Community() {
                 </p>
               </div>
               <div className="relative order-1 lg:order-2">
-                <Image
-                  src="/images/mcym-youth-group.jpg"
-                  alt="Vibrant group of MCYM youth members gathered outside the church in traditional and modern attire, representing the active Malankara Catholic Youth Movement"
-                  width={600}
-                  height={400}
-                  className="w-full h-auto object-cover rounded-[20px] shadow-lg"
-                />
+                <CommunityPhotos section="mcym" />
               </div>
             </div>
           </div>
@@ -143,13 +120,7 @@ export default function Community() {
           <div className="container mx-auto px-4 md:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="relative">
-                <Image
-                  src="/images/mothers-forum.jpg"
-                  alt="Mothers Forum members in traditional Indian attire receiving certificates from the priest, showcasing their active participation in church activities and community service"
-                  width={600}
-                  height={400}
-                  className="w-full h-auto object-cover rounded-[20px] shadow-lg"
-                />
+                <CommunityPhotos section="mothers-forum" />
               </div>
               <div className="space-y-6">
                 <div className="flex items-center gap-4">

@@ -74,3 +74,8 @@ Run `7-dates.sql` once, before the update goes live. It adds two empty columns:
 ## Video gallery (December 2026)
 Run `8-videos.sql` once, before the update goes live. It adds the table `videos`. Visitors
 read only videos that are not hidden; administrators add and change them.
+
+## Community photos (December 2026)
+Run `9-community.sql` once, before the update goes live. It adds the table `community_photos`
+and fills it with the five pictures the Community page already shows. Visitors read only
+photos that are not hidden; administrators add and change them.

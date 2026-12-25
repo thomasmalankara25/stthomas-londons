@@ -1,7 +1,7 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import { Facebook, Instagram } from "lucide-react"
+import { Facebook, Instagram, Youtube } from "lucide-react"
 
 export function Footer() {
   // Both logos on Home; the parish logo alone on every other page.
@@ -92,6 +92,13 @@ export function Footer() {
                 aria-label="Instagram"
               >
                 <Instagram className="h-5 w-5 text-[#2c1810]" />
+              </a>
+              <a
+                href="https://www.youtube.com/@malankaracatholiclondonON"
+                className="bg-[#d4af37] p-2 rounded-full hover:bg-[#b8941f] transition-colors"
+                aria-label="YouTube"
+              >
+                <Youtube className="h-5 w-5 text-[#2c1810]" />
               </a>
             </div>
           </div>

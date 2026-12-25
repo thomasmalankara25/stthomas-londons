@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
+import { CommunityPhotosTab } from "@/components/admin/community-photos-tab"
 import { PagePicturesTab } from "@/components/admin/page-pictures-tab"
 import { VideosTab } from "@/components/admin/videos-tab"
 import { SpecialServicesTab } from "@/components/admin/special-services-tab"
@@ -291,6 +292,7 @@ export default function AdminPanel() {
               <TabsTrigger value="events">Events</TabsTrigger>
               <TabsTrigger value="special">Special Services</TabsTrigger>
               <TabsTrigger value="pictures">Page Pictures</TabsTrigger>
+              <TabsTrigger value="community">Community Photos</TabsTrigger>
               <TabsTrigger value="videos">Videos</TabsTrigger>
               <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
@@ -468,6 +470,10 @@ export default function AdminPanel() {
 
             <TabsContent value="pictures">
               <PagePicturesTab />
+            </TabsContent>
+
+            <TabsContent value="community">
+              <CommunityPhotosTab />
             </TabsContent>
 
             <TabsContent value="videos">
