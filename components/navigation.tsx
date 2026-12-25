@@ -24,7 +24,8 @@ const navigationItems: NavigationItem[] = [
   { href: "/community", label: "COMMUNITY", description: "Join our community" },
   { href: "/events", label: "EVENTS", description: "Upcoming events" },
   { href: "/news", label: "NEWS", description: "Latest updates" },
-  { href: "/gallery", label: "GALLERY", description: "Photo Gallery" },
+  { href: "/gallery", label: "GALLERY", description: "Photos and videos" },
+  { href: "/contact", label: "CONTACT", description: "Find us" },
 ]
 
 export function Navigation() {
@@ -97,7 +98,7 @@ export function Navigation() {
 
         {/* Desktop Navigation */}
         <motion.nav
-          className="hidden lg:flex items-center gap-8"
+          className="hidden lg:flex items-center gap-4 xl:gap-8"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3, staggerChildren: 0.1 }}
@@ -112,7 +113,7 @@ export function Navigation() {
             >
               <Link
                 href={item.href}
-                className={`text-sm font-medium tracking-wide transition-all duration-200 hover:text-[#8B6F47] relative ${
+                className={`whitespace-nowrap text-sm font-medium tracking-wide transition-all duration-200 hover:text-[#8B6F47] relative ${
                   isActive(item.href) 
                     ? "text-[#8B6F47]" 
                     : "text-gray-700"

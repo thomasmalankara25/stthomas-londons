@@ -132,6 +132,7 @@ export function MobileMenu() {
                   { href: "/events", label: "EVENTS" },
                   { href: "/news", label: "NEWS" },
                   { href: "/gallery", label: "GALLERY" },
+                  { href: "/contact", label: "CONTACT" },
                 ].map((item, index) => (
                   <motion.div key={item.href} variants={mobileMenuItemVariants} custom={index}>
                     <Link

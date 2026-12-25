@@ -8,11 +8,16 @@ import { type MassSettings, massService } from "@/lib/api/mass"
 export function ParishContact() {
   const [settings, setSettings] = useState<MassSettings | null>(null)
 
+  const [ready, setReady] = useState(false) // the map waits for the address, so it loads once
+
   useEffect(() => {
-    massService.getSettings().then(setSettings)
+    massService
+      .getSettings()
+      .then(setSettings)
+      .finally(() => setReady(true))
   }, [])
 
-  const address = settings?.address || "1669 Richmond St, Dorchester, ON N0L 1G4"
+  const address = (settings?.address || "1669 Richmond St, Dorchester, ON N0L 1G4").trim()
   const items = [
     {
       title: "Address",
@@ -45,13 +50,33 @@ export function ParishContact() {
   ].filter((item) => !!item)
 
   return (
-    <div className="grid gap-8 md:grid-cols-3">
-      {items.map((item) => (
-        <div key={item.title} className="rounded-[20px] bg-[#F5F1EB] p-8 text-center">
-          <h2 className="mb-3 text-xl font-semibold text-gray-800">{item.title}</h2>
-          {item.body}
+    <>
+      <div className="grid gap-8 md:grid-cols-3">
+        {items.map((item) => (
+          <div key={item.title} className="rounded-[20px] bg-[#F5F1EB] p-8 text-center">
+            <h2 className="mb-3 text-xl font-semibold text-gray-800">{item.title}</h2>
+            {item.body}
+          </div>
+        ))}
+      </div>
+
+      <section aria-labelledby="map-heading" className="mt-16">
+        <h2 id="map-heading" className="mb-8 text-center text-3xl font-bold leading-tight text-gray-800 md:text-[2.5rem]">
+          Find Us
+        </h2>
+        <div className="h-[360px] overflow-hidden rounded-[20px] bg-[#F5F1EB] md:h-[460px]">
+          {ready && (
+            <iframe
+              src={`https://www.google.com/maps?q=${encodeURIComponent(address)}&z=15&output=embed`}
+              title={`Map: ${address}`}
+              className="h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          )}
         </div>
-      ))}
-    </div>
+      </section>
+    </>
   )
 }

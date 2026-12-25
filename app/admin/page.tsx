@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { PagePicturesTab } from "@/components/admin/page-pictures-tab"
+import { VideosTab } from "@/components/admin/videos-tab"
 import { SpecialServicesTab } from "@/components/admin/special-services-tab"
 import { AdminAuthGuard } from "@/components/admin-auth-guard"
 import { newsService } from "@/lib/api/news"
@@ -290,6 +291,7 @@ export default function AdminPanel() {
               <TabsTrigger value="events">Events</TabsTrigger>
               <TabsTrigger value="special">Special Services</TabsTrigger>
               <TabsTrigger value="pictures">Page Pictures</TabsTrigger>
+              <TabsTrigger value="videos">Videos</TabsTrigger>
               <TabsTrigger value="settings">Settings</TabsTrigger>
             </TabsList>
 
@@ -466,6 +468,10 @@ export default function AdminPanel() {
 
             <TabsContent value="pictures">
               <PagePicturesTab />
+            </TabsContent>
+
+            <TabsContent value="videos">
+              <VideosTab />
             </TabsContent>
 
             {/* News Tab */}
