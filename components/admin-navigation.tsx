@@ -89,7 +89,7 @@ export function AdminNavigation() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.4 }}
                 >
-                  St. Thomas Malankara
+                  St. Thomas Syro-Malankara
                 </motion.div>
               </div>
             </div>

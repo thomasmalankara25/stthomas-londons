@@ -162,7 +162,7 @@ export default function RegisterPage() {
           <CardHeader className="text-center bg-[#2c1810] text-white">
             <CardTitle className="text-2xl font-bold">Church Membership Registration Form</CardTitle>
             <div className="mt-4 space-y-2">
-              <h2 className="text-xl text-[#d4af37]">ST. THOMAS MALANKARA CATHOLIC CHURCH, LONDON ON</h2>
+              <h2 className="text-xl text-[#d4af37]">ST. THOMAS SYRO-MALANKARA CATHOLIC PARISH, LONDON, CANADA</h2>
               <p className="text-sm">Address: 1669 Richmond St Dorchester ON</p>
               <p className="text-sm">Contact: 226-347-4903{contactEmail && ` | ${contactEmail}`}</p>
             </div>

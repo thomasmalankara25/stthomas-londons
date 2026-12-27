@@ -216,7 +216,7 @@ export default function NewsPage() {
                     ))
                 ) : (
                   <span className="mx-8">
-                    • Welcome to St. Thomas Malankara Catholic Church News • Stay updated with our latest announcements
+                    • Welcome to St. Thomas Syro-Malankara Catholic Parish News • Stay updated with our latest announcements
                     •
                   </span>
                 )}

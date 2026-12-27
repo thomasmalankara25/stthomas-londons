@@ -35,7 +35,7 @@ export default function AdminPanel() {
   
   // Mass settings state
   const [massSettings, setMassSettings] = useState<MassSettings>({
-    church_name: "St. Thomas Malankara Catholic Church",
+    church_name: "St. Thomas Syro-Malankara Catholic Parish, London, Canada",
     email: "",
     mass_time: "",
     address: "1669 Richmond St, Dorchester, ON N0L 1G4"
@@ -212,7 +212,7 @@ export default function AdminPanel() {
               <Link href="/" className="flex items-center gap-3">
                 <SiteLogos both size="h-14 w-14 sm:h-16 sm:w-16" />
                 <div className="flex flex-col">
-                  <div className="text-sm font-bold text-[#8B6F47] tracking-wider sm:text-base">St. Thomas Malankara</div>
+                  <div className="text-sm font-bold text-[#8B6F47] tracking-wider sm:text-base">St. Thomas Syro-Malankara</div>
                   <div className="text-xs text-[#8B6F47] tracking-[0.2em] font-medium">ADMIN PANEL</div>
                 </div>
               </Link>

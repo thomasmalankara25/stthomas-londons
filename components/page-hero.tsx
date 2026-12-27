@@ -86,7 +86,7 @@ export function PageHero({ page, label, title, text, slides, logo }: PageHeroPro
         {logo && (
           <Image
             src="/images/church-logo.webp"
-            alt="St. Thomas Malankara Catholic Parish, London"
+            alt="St. Thomas Syro-Malankara Catholic Parish, London, Canada"
             width={400}
             height={400}
             priority
