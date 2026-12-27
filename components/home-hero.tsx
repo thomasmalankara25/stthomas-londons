@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button"
 import { HeroLight } from "@/components/page-hero"
 
 const TITLE = [
-  ["St.", "Thomas", "Malankara"],
-  ["Catholic", "Church"],
+  ["St.", "Thomas"],
+  ["Syro-Malankara"],
+  ["Catholic", "Parish"],
 ]
 
 /** The opening of the Home page: the parish's own drone flight towards the church. */

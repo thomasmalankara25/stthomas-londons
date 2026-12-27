@@ -330,11 +330,14 @@ main {
 .home-hero-mask {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
 }
 .home-hero-word {
   display: inline-block;
+  /* Room for the tail of the "y" in Syro. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
   color: transparent;
   background: linear-gradient(100deg, #fff 42%, #ffd98a 50%, #fff 58%) 100% 0 / 260% 100%;
   -webkit-background-clip: text;

@@ -12,7 +12,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME}, London, Ontario`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME}, London, Canada`, template: `%s | ${SITE_NAME}` },
   description,
   icons: {
     icon: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME}, London, Ontario`,
+    title: `${SITE_NAME}, London, Canada`,
     description,
     locale: "en_CA",
     images: [{ url: "/images/share-logo.jpg", width: 630, height: 630, type: "image/jpeg", alt: `${SITE_NAME} logo` }],

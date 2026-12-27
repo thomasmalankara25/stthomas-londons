@@ -15,7 +15,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-4">
               <img
                 src="/images/church-logo.webp"
-                alt="St. Thomas Malankara Catholic Parish, London"
+                alt="St. Thomas Syro-Malankara Catholic Parish, London, Canada"
                 width={400}
                 height={400}
                 className="h-24 w-24 shrink-0"
@@ -25,8 +25,8 @@ export function Footer() {
                   <img src="/images/malankara-logo.png" alt="Malankara Logo" className="h-24 w-24 shrink-0 rounded-full object-contain" />
                 )}
                 <div>
-                  <h3 className="text-lg font-semibold">St. Thomas Malankara</h3>
-                  <p className="text-sm text-gray-300">Catholic Church</p>
+                  <h3 className="text-lg font-semibold">St. Thomas Syro-Malankara</h3>
+                  <p className="text-sm text-gray-300">Catholic Parish, London, Canada</p>
                 </div>
               </div>
             </div>
@@ -106,7 +106,7 @@ export function Footer() {
 
         <div className="border-t border-gray-700 mt-8 pt-6 text-center">
           <p className="text-gray-400 text-sm" suppressHydrationWarning>
-            © {new Date().getFullYear()} St. Thomas Malankara Catholic Church. All rights reserved.
+            © {new Date().getFullYear()} St. Thomas Syro-Malankara Catholic Parish, London, Canada. All rights reserved.
           </p>
           <div className="mt-4 flex items-center justify-center gap-3">
             <span className="text-sm text-gray-300">Powered by:</span>

@@ -15,7 +15,7 @@ export function SiteLogos({ both, size, className }: SiteLogosProps) {
     <div className={cn("flex shrink-0 items-center gap-2", className)}>
       <Image
         src="/images/church-logo.webp"
-        alt="St. Thomas Malankara Catholic Parish, London"
+        alt="St. Thomas Syro-Malankara Catholic Parish, London, Canada"
         width={400}
         height={400}
         priority

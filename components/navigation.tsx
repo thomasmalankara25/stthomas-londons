@@ -76,12 +76,14 @@ export function Navigation() {
               />
               <div className="flex flex-col">
                 <motion.div
-                  className="whitespace-nowrap text-sm min-[390px]:text-base sm:text-lg xl:text-xl font-bold text-[#8B6F47] tracking-wider group-hover:text-[#A67C52] transition-colors duration-200"
+                  className="whitespace-nowrap text-sm leading-tight min-[390px]:text-base min-[390px]:leading-tight sm:text-lg lg:text-[15px] xl:text-lg font-bold text-[#8B6F47] tracking-wider group-hover:text-[#A67C52] transition-colors duration-200"
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.3 }}
                 >
-                  St. Thomas Malankara
+                  {/* Two lines on phones, where the logos leave less room. */}
+                  St. Thomas <br className="sm:hidden" />
+                  Syro-Malankara
                 </motion.div>
                 <motion.div
                   className="text-xs text-[#8B6F47] tracking-[0.2em] font-medium group-hover:text-[#A67C52] transition-colors duration-200"
@@ -89,7 +91,7 @@ export function Navigation() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.4 }}
                 >
-                  CATHOLIC CHURCH
+                  CATHOLIC PARISH
                 </motion.div>
               </div>
             </div>

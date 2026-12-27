@@ -115,8 +115,8 @@ export default function NewsArticle() {
             <Link href="/" className="flex items-center gap-3">
               <SiteLogos both={false} size="h-14 w-14" />
               <div className="flex flex-col">
-                <span className="text-lg font-bold tracking-wider text-[#8B6F47]">St. Thomas Malankara</span>
-                <span className="text-xs font-medium tracking-[0.2em] text-[#8B6F47]">CATHOLIC CHURCH</span>
+                <span className="text-lg font-bold tracking-wider text-[#8B6F47]">St. Thomas Syro-Malankara</span>
+                <span className="text-xs font-medium tracking-[0.2em] text-[#8B6F47]">CATHOLIC PARISH</span>
               </div>
             </Link>
             <MobileMenu />

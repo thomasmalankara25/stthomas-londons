@@ -388,7 +388,7 @@ export default function AdminAlbumsPage() {
               <div className="flex items-center gap-3">
                 <SiteLogos both size="h-14 w-14 sm:h-16 sm:w-16" />
                 <div className="flex flex-col">
-                  <div className="text-sm font-bold text-[#8B6F47] tracking-wider sm:text-base">St. Thomas Malankara</div>
+                  <div className="text-sm font-bold text-[#8B6F47] tracking-wider sm:text-base">St. Thomas Syro-Malankara</div>
                   <div className="text-xs text-[#8B6F47] tracking-[0.2em] font-medium">ALBUMS</div>
                 </div>
               </div>
